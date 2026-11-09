@@ -1,0 +1,22 @@
+{
+  "source": "FEVER v1.0 shared_task_dev.jsonl + wiki-pages",
+  "seed": 42,
+  "labels": [
+    "SUPPORTS",
+    "REFUTES"
+  ],
+  "sample_size": 200,
+  "label_counts": {
+    "SUPPORTS": 100,
+    "REFUTES": 100
+  },
+  "skipped_missing_evidence": [
+    25505,
+    138974
+  ],
+  "evidence_sentences_per_claim": {
+    "min": 1,
+    "max": 13,
+    "mean": 1.71
+  }
+}
