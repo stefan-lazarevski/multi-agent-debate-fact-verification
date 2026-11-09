@@ -1,0 +1,55 @@
+seed: 42
+
+data:
+  fever_dev_url: https://fever.ai/download/fever/shared_task_dev.jsonl
+  wiki_pages_url: https://fever.ai/download/fever/wiki-pages.zip
+  raw_dir: data/raw              # not in git
+  processed_dir: data/processed
+  labels: [SUPPORTS, REFUTES]    # no NOT ENOUGH INFO
+  sample_size: 200               # first 10 = pilot, first 100 = main run
+  candidate_pool_factor: 1.5     # extra claims in case evidence is missing in the dump
+
+providers:
+  google:
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    api_key_env: GOOGLE_API_KEY
+  groq:
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY
+  openrouter:                    # only as backup, 50 requests/day for free
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+
+# limits are a bit lower than the free tier limits (Groq has separate limits per model)
+models:
+  gemini:
+    provider: google
+    model_id: gemini-2.5-flash-lite   # TODO check the newest flash-lite id in AI Studio
+    family: google
+    limits: {requests_per_minute: 14, tokens_per_minute: 200000}
+    params: {}
+  gpt_oss:
+    provider: groq
+    model_id: openai/gpt-oss-120b
+    family: openai
+    limits: {requests_per_minute: 28, tokens_per_minute: 7500}
+    params:
+      reasoning_effort: low           # it's a reasoning model, this saves tokens
+  llama:
+    provider: groq
+    model_id: llama-3.3-70b-versatile
+    family: meta
+    limits: {requests_per_minute: 28, tokens_per_minute: 11500}
+    params: {}
+
+roles:
+  debaters: [gemini, gpt_oss]
+  judges: [gemini, gpt_oss, llama]
+
+llm:
+  cache_path: cache/llm_cache.jsonl
+  timeout_seconds: 120
+  max_retries: 6
+  backoff_base_seconds: 2
+  backoff_max_seconds: 120
+  max_retry_after_seconds: 300   # if we have to wait longer, the daily limit is probably used up
