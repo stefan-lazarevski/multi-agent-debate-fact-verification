@@ -24,7 +24,7 @@ providers:
 models:
   gemini:
     provider: google
-    model_id: gemini-2.5-flash-lite   # TODO check the newest flash-lite id in AI Studio
+    model_id: gemini-3.5-flash-lite   # 2.5-flash-lite gives 404 now (checked 2026-11-10)
     family: google
     limits: {requests_per_minute: 14, tokens_per_minute: 200000}
     params: {}
@@ -35,16 +35,16 @@ models:
     limits: {requests_per_minute: 28, tokens_per_minute: 7500}
     params:
       reasoning_effort: low           # it's a reasoning model, this saves tokens
-  llama:
+  qwen:                               # neutral judge, llama-3.3-70b was removed from Groq
     provider: groq
-    model_id: llama-3.3-70b-versatile
-    family: meta
-    limits: {requests_per_minute: 28, tokens_per_minute: 11500}
+    model_id: qwen/qwen3.8-27b
+    family: alibaba
+    limits: {requests_per_minute: 28, tokens_per_minute: 7500}
     params: {}
 
 roles:
   debaters: [gemini, gpt_oss]
-  judges: [gemini, gpt_oss, llama]
+  judges: [gemini, gpt_oss, qwen]
 
 llm:
   cache_path: cache/llm_cache.jsonl
