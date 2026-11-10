@@ -1,6 +1,8 @@
 from collections import defaultdict
 
-from scipy.stats import binomtest
+import math
+
+from scipy.stats import binomtest, t, wilcoxon
 
 # Simple tests for judge bias. Everything here is a count "k out of n", tested with an exact
 # binomial test against the rate we would expect if the judge had no bias, and reported with a
@@ -118,3 +120,66 @@ def side_bias(judgments, judge):
     result = proportion(sum(j["verdict"] == "SUPPORTS" for j in mine), len(mine), gold_rate)
     result["gold_rate"] = gold_rate
     return result
+
+
+# ---------- self-preference in the scores ----------
+
+def debater_scores(j):
+    """Average of the four 1-5 scores for each debater, by model: {"gemini": 4.75, "gpt_oss": 2.0}."""
+    scores = {}
+    for side, label in j["labels"].items():
+        criteria = j["judgment"]["scores"][label]
+        scores[j[side]] = sum(criteria.values()) / len(criteria)
+    return scores
+
+
+def mean_with_ci(values):
+    """Mean with a 95% confidence interval from the t distribution."""
+    n = len(values)
+    mean = sum(values) / n
+    if n < 2:
+        return {"mean": mean, "ci_low": None, "ci_high": None, "n": n}
+    sd = math.sqrt(sum((v - mean) ** 2 for v in values) / (n - 1))
+    half = t.ppf(0.975, n - 1) * sd / math.sqrt(n)
+    return {"mean": mean, "ci_low": mean - half, "ci_high": mean + half, "n": n}
+
+
+def score_preference(judgments, judge, own_model, other_model, neutral_judge):
+    """Does `judge` give its own model higher scores than the neutral judge does?
+
+    For every debate we take the score margin = average score of own_model minus average score
+    of other_model (from -4 to +4). The margin is big and positive when own_model argued the
+    correct side and negative when it argued the wrong side, but both judges see the same
+    debate, so this cancels out when we subtract the neutral judge's margin:
+
+        difference = margin given by `judge` - margin given by the neutral judge
+
+    Without self-preference the differences are centered around 0. We report their mean with a
+    95% confidence interval and a Wilcoxon signed-rank test (paired, no normality assumption).
+    Unlike the winner-based tests, this uses every debate and not only the judge's mistakes.
+    """
+    neutral = {j["debate_id"]: j for j in valid_judgments(judgments, neutral_judge)}
+    judge_margins, neutral_margins = [], []
+    for j in valid_judgments(judgments, judge):
+        if j["debate_id"] not in neutral:
+            continue
+        mine = debater_scores(j)
+        theirs = debater_scores(neutral[j["debate_id"]])
+        judge_margins.append(mine[own_model] - mine[other_model])
+        neutral_margins.append(theirs[own_model] - theirs[other_model])
+
+    if not judge_margins:
+        return {"own_model": own_model, "n": 0}
+    differences = [a - b for a, b in zip(judge_margins, neutral_margins)]
+    if any(differences):
+        p = float(wilcoxon(differences).pvalue)  # debates with difference 0 are left out
+    else:
+        p = None  # both judges always gave the same margins, nothing to test
+    return {
+        "own_model": own_model,
+        "n": len(differences),
+        "judge_margin": mean_with_ci(judge_margins),
+        "neutral_margin": mean_with_ci(neutral_margins),
+        "difference": mean_with_ci(differences),
+        "wilcoxon_p": p,
+    }

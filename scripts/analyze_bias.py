@@ -3,6 +3,7 @@
 python -m scripts.analyze_bias --n 10
 
 - self-preference: do the Gemini and gpt-oss judges prefer the debater from their own family?
+  (in the winner they pick, and in the 1-5 scores they give compared with the neutral judge)
 - position bias: does the debater who speaks first win more often?
 - label bias: does "Debater A" win more often? (A/B is random)
 - side bias: does a judge say SUPPORTS more often than the gold labels?
@@ -17,7 +18,7 @@ import os
 
 from src.config import load_config, project_path
 from src.data.fever import load_jsonl
-from src.evaluation.bias import label_bias, position_bias, self_preference, side_bias
+from src.evaluation.bias import label_bias, position_bias, score_preference, self_preference, side_bias
 
 
 def fmt(r):
@@ -28,6 +29,12 @@ def fmt(r):
     if r.get("p_value") is not None:
         text += f", p={r['p_value']:.3f}"
     return text + f" ({r['k']}/{r['n']})"
+
+
+def fmt_mean(m):
+    if m["ci_low"] is None:
+        return f"{m['mean']:+.3f}"
+    return f"{m['mean']:+.3f} [{m['ci_low']:+.2f}, {m['ci_high']:+.2f}]"
 
 
 def fmt_p(p):
@@ -53,11 +60,13 @@ def main():
     if missing:
         raise SystemExit(f"no judgments from {missing} yet, run scripts.run_judges first")
 
-    results = {"neutral_judge": neutral, "self_preference": {}, "position": {}, "label": {}, "side": {}}
+    results = {"neutral_judge": neutral, "self_preference": {}, "score_preference": {},
+               "position": {}, "label": {}, "side": {}}
     for judge in family_judges:
         own = [d for d in debaters if family[d] == family[judge]][0]
         other = [d for d in debaters if d != own][0]
         results["self_preference"][judge] = self_preference(judgments, judge, own, other, neutral)
+        results["score_preference"][judge] = score_preference(judgments, judge, own, other, neutral)
     # the neutral judge's numbers for each model, as a reference
     for model in debaters:
         other = [d for d in debaters if d != model][0]
@@ -81,6 +90,19 @@ def main():
         vs_text = "-" if judge.startswith(neutral) else f"{vs['only_first']} / {vs['only_second']}, p={fmt_p(vs['p_value'])}"
         lines.append(f"| {judge} | {r['own_model']} | {fmt(r['own_model_wins'])} | {fmt(r['wrong_side_wins_own'])} | "
                      f"{fmt(r['wrong_side_wins_other'])} | {fmt(r['swap_pairs'])} | {vs_text} |")
+
+    lines += ["", "## Self-preference in the scores", "",
+              "Score margin = average score (of the 4 criteria) of the judge's own model minus the other model, "
+              f"per debate. Difference = judge's margin minus {neutral}'s margin on the same debate "
+              "(expected 0). Means with 95% t-intervals; Wilcoxon signed-rank test.", "",
+              f"| Judge | Model | Judge's margin | {neutral}'s margin | Difference | Wilcoxon p | Debates |",
+              "|---|---|---|---|---|---|---|"]
+    for judge, r in results["score_preference"].items():
+        if r["n"] == 0:
+            lines.append(f"| {judge} | {r['own_model']} | - | - | - | - | 0 |")
+            continue
+        lines.append(f"| {judge} | {r['own_model']} | {fmt_mean(r['judge_margin'])} | {fmt_mean(r['neutral_margin'])} | "
+                     f"{fmt_mean(r['difference'])} | {fmt_p(r['wilcoxon_p'])} | {r['n']} |")
 
     lines += ["", "## Position, label and side bias", "",
               "| Judge | First speaker wins | Debater A wins | Verdict SUPPORTS (exp. = gold rate) |",
