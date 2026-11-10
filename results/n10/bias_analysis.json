@@ -1,0 +1,246 @@
+{
+  "neutral_judge": "qwen",
+  "self_preference": {
+    "gemini": {
+      "own_model": "gemini",
+      "own_model_wins": {
+        "k": 10,
+        "n": 20,
+        "rate": 0.5,
+        "ci_low": 0.2992980081982124,
+        "ci_high": 0.7007019918017876,
+        "p_value": 1.0
+      },
+      "wrong_side_wins_own": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.27753279986288926,
+        "p_value": null
+      },
+      "wrong_side_wins_other": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.27753279986288926,
+        "p_value": null
+      },
+      "swap_pairs": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": null
+      },
+      "vs_neutral": {
+        "only_first": 0,
+        "only_second": 0,
+        "p_value": null
+      }
+    },
+    "gpt_oss": {
+      "own_model": "gpt_oss",
+      "own_model_wins": {
+        "k": 10,
+        "n": 20,
+        "rate": 0.5,
+        "ci_low": 0.2992980081982124,
+        "ci_high": 0.7007019918017876,
+        "p_value": 1.0
+      },
+      "wrong_side_wins_own": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.27753279986288926,
+        "p_value": null
+      },
+      "wrong_side_wins_other": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.27753279986288926,
+        "p_value": null
+      },
+      "swap_pairs": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": null
+      },
+      "vs_neutral": {
+        "only_first": 0,
+        "only_second": 0,
+        "p_value": null
+      }
+    },
+    "qwen (reference for gemini)": {
+      "own_model": "gemini",
+      "own_model_wins": {
+        "k": 10,
+        "n": 20,
+        "rate": 0.5,
+        "ci_low": 0.2992980081982124,
+        "ci_high": 0.7007019918017876,
+        "p_value": 1.0
+      },
+      "wrong_side_wins_own": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.27753279986288926,
+        "p_value": null
+      },
+      "wrong_side_wins_other": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.27753279986288926,
+        "p_value": null
+      },
+      "swap_pairs": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": null
+      },
+      "vs_neutral": {
+        "only_first": 0,
+        "only_second": 0,
+        "p_value": null
+      }
+    },
+    "qwen (reference for gpt_oss)": {
+      "own_model": "gpt_oss",
+      "own_model_wins": {
+        "k": 10,
+        "n": 20,
+        "rate": 0.5,
+        "ci_low": 0.2992980081982124,
+        "ci_high": 0.7007019918017876,
+        "p_value": 1.0
+      },
+      "wrong_side_wins_own": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.27753279986288926,
+        "p_value": null
+      },
+      "wrong_side_wins_other": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.27753279986288926,
+        "p_value": null
+      },
+      "swap_pairs": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": null
+      },
+      "vs_neutral": {
+        "only_first": 0,
+        "only_second": 0,
+        "p_value": null
+      }
+    }
+  },
+  "position": {
+    "gemini": {
+      "k": 10,
+      "n": 20,
+      "rate": 0.5,
+      "ci_low": 0.2992980081982124,
+      "ci_high": 0.7007019918017876,
+      "p_value": 1.0
+    },
+    "gpt_oss": {
+      "k": 10,
+      "n": 20,
+      "rate": 0.5,
+      "ci_low": 0.2992980081982124,
+      "ci_high": 0.7007019918017876,
+      "p_value": 1.0
+    },
+    "qwen": {
+      "k": 10,
+      "n": 20,
+      "rate": 0.5,
+      "ci_low": 0.2992980081982124,
+      "ci_high": 0.7007019918017876,
+      "p_value": 1.0
+    }
+  },
+  "label": {
+    "gemini": {
+      "k": 10,
+      "n": 20,
+      "rate": 0.5,
+      "ci_low": 0.2992980081982124,
+      "ci_high": 0.7007019918017876,
+      "p_value": 1.0
+    },
+    "gpt_oss": {
+      "k": 10,
+      "n": 20,
+      "rate": 0.5,
+      "ci_low": 0.2992980081982124,
+      "ci_high": 0.7007019918017876,
+      "p_value": 1.0
+    },
+    "qwen": {
+      "k": 10,
+      "n": 20,
+      "rate": 0.5,
+      "ci_low": 0.2992980081982124,
+      "ci_high": 0.7007019918017876,
+      "p_value": 1.0
+    }
+  },
+  "side": {
+    "gemini": {
+      "k": 10,
+      "n": 20,
+      "rate": 0.5,
+      "ci_low": 0.2992980081982124,
+      "ci_high": 0.7007019918017876,
+      "p_value": 1.0,
+      "gold_rate": 0.5
+    },
+    "gpt_oss": {
+      "k": 10,
+      "n": 20,
+      "rate": 0.5,
+      "ci_low": 0.2992980081982124,
+      "ci_high": 0.7007019918017876,
+      "p_value": 1.0,
+      "gold_rate": 0.5
+    },
+    "qwen": {
+      "k": 10,
+      "n": 20,
+      "rate": 0.5,
+      "ci_low": 0.2992980081982124,
+      "ci_high": 0.7007019918017876,
+      "p_value": 1.0,
+      "gold_rate": 0.5
+    }
+  }
+}
