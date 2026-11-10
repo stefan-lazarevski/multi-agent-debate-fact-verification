@@ -92,6 +92,7 @@ Run the experiment on the first N claims of the sample (10 = pilot, 100 = main r
 python -m scripts.run_debates --n 100
 python -m scripts.run_judges --n 100
 python -m scripts.evaluate_judges --n 100
+python -m scripts.analyze_bias --n 100
 python -m scripts.run_baselines --n 100
 ```
 
@@ -116,7 +117,7 @@ from `.env`.
 | `src/agents/` | Prompts for debaters, judges and baselines; judge answer checking. |
 | `src/debate/` | Debate schedule (side swaps, speaking order) and running a debate. |
 | `src/baselines/` | Single-LLM baselines (B1, B2) and the NLI baseline (B3). |
-| `src/evaluation/` | Metrics, judge agreement (kappa) and majority vote. |
+| `src/evaluation/` | Metrics, judge agreement (kappa), majority vote and bias tests. |
 | `scripts/` | Runnable scripts (data, model check, debates, judges, baselines, evaluation). |
 | `data/processed/` | The 200-claim sample with cleaned evidence and its statistics. |
 | `results/` | Debates, judgments, baseline predictions and metrics, per sample size (`n10`, `n100`). |
@@ -133,3 +134,5 @@ from `.env`.
   order and the three baselines.
 - [Grading procedure](docs/grading_procedure.md): the steps every judge follows, the scoring
   criteria, the JSON check and how the judges are evaluated.
+- [Judge bias analysis](docs/bias_analysis.md): self-preference, position, label and side bias
+  and the statistical tests.

@@ -97,4 +97,5 @@ Each debate is one item, so 100 claims give 200 debates per judge.
   judges and two labels there is always a majority; if a judge failed and the other two disagree,
   the jury has no verdict and it counts as wrong.
 
-The bias analysis (self-preference, position and side bias) is described separately.
+The bias analysis (self-preference, position and side bias) is described in
+[bias_analysis.md](bias_analysis.md).
