@@ -162,6 +162,54 @@
       }
     }
   },
+  "score_preference": {
+    "gemini": {
+      "own_model": "gemini",
+      "n": 20,
+      "judge_margin": {
+        "mean": -0.0125,
+        "ci_low": -1.4341248030021374,
+        "ci_high": 1.4091248030021375,
+        "n": 20
+      },
+      "neutral_margin": {
+        "mean": -0.025,
+        "ci_low": -1.5743940785597974,
+        "ci_high": 1.5243940785597976,
+        "n": 20
+      },
+      "difference": {
+        "mean": 0.0125,
+        "ci_low": -0.28025522375639306,
+        "ci_high": 0.3052552237563931,
+        "n": 20
+      },
+      "wilcoxon_p": 0.6652782786629285
+    },
+    "gpt_oss": {
+      "own_model": "gpt_oss",
+      "n": 20,
+      "judge_margin": {
+        "mean": 0.05,
+        "ci_low": -1.3268903626650541,
+        "ci_high": 1.4268903626650542,
+        "n": 20
+      },
+      "neutral_margin": {
+        "mean": 0.025,
+        "ci_low": -1.5243940785597976,
+        "ci_high": 1.5743940785597974,
+        "n": 20
+      },
+      "difference": {
+        "mean": 0.025,
+        "ci_low": -0.37656187280185616,
+        "ci_high": 0.4265618728018562,
+        "n": 20
+      },
+      "wilcoxon_p": 0.7969062608435239
+    }
+  },
   "position": {
     "gemini": {
       "k": 10,

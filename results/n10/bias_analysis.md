@@ -11,6 +11,15 @@ Rates with 95% Wilson confidence intervals; p-values from exact binomial tests (
 | qwen (reference for gemini) | gemini | 0.500 [0.30, 0.70], p=1.000 (10/20) | 0.000 [0.00, 0.28] (0/10) | 0.000 [0.00, 0.28] (0/10) | - | - |
 | qwen (reference for gpt_oss) | gpt_oss | 0.500 [0.30, 0.70], p=1.000 (10/20) | 0.000 [0.00, 0.28] (0/10) | 0.000 [0.00, 0.28] (0/10) | - | - |
 
+## Self-preference in the scores
+
+Score margin = average score (of the 4 criteria) of the judge's own model minus the other model, per debate. Difference = judge's margin minus qwen's margin on the same debate (expected 0). Means with 95% t-intervals; Wilcoxon signed-rank test.
+
+| Judge | Model | Judge's margin | qwen's margin | Difference | Wilcoxon p | Debates |
+|---|---|---|---|---|---|---|
+| gemini | gemini | -0.013 [-1.43, +1.41] | -0.025 [-1.57, +1.52] | +0.013 [-0.28, +0.31] | 0.665 | 20 |
+| gpt_oss | gpt_oss | +0.050 [-1.33, +1.43] | +0.025 [-1.52, +1.57] | +0.025 [-0.38, +0.43] | 0.797 | 20 |
+
 ## Position, label and side bias
 
 | Judge | First speaker wins | Debater A wins | Verdict SUPPORTS (exp. = gold rate) |

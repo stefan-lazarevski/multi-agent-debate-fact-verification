@@ -35,6 +35,35 @@ Qwen judge is from neither family and is the neutral reference. For each family 
 
 The same numbers are also reported for Qwen for each model, as a reference.
 
+### Self-preference in the scores (extra test)
+
+The tests above only use the winner. The judges also score both debaters from 1 to 5 on four
+criteria, and these scores can show a preference even when the judge picks the correct winner
+(for example a judge that gives its own model a 3 instead of a 2 when it loses). This test is an
+addition to the original plan, because the winner-based tests are not very sensitive (see the
+limitation below).
+
+For every debate:
+
+1. **Score margin** = average of the four scores of the judge's own model minus the average
+   of the other model. It is around +3 when the own model argued the correct side and around -3
+   when it argued the wrong side.
+2. The neutral judge (Qwen) scores the same debate, so we compute its margin for the same model.
+3. **Difference** = family judge's margin minus Qwen's margin. Which side was correct and how well
+   each model really argued affect both judges in the same way, so they cancel out. Without
+   self-preference the differences are centered around 0.
+
+We report the mean difference with a 95% confidence interval (t distribution) and a **Wilcoxon
+signed-rank test**, a paired test that does not assume normally distributed differences.
+Debates where both judges gave the same margin (difference 0) are left out of the Wilcoxon test.
+
+This test uses every debate, not only the judge's mistakes. In a test with made-up data, a judge
+that always picks the correct winner but gives its own model one extra point when it loses is
+found with p < 0.001, while the winner-based tests see nothing.
+
+A difference can also mean that the two judges simply use the scale differently for one of the
+models, so it shows a preference relative to the neutral judge, not proof of bias on its own.
+
 ## Position, label and side bias
 
 - **Position bias:** how often the debater who spoke first won. Expected 0.5.
@@ -58,4 +87,5 @@ only show up in the debates where a judge picks the debater on the wrong side. T
 right in about 95% of the debates, so with 200 debates each judge makes only about 10 such
 choices. The tests can therefore only find strong biases, and a non-significant result means "no
 strong bias", not "no bias at all". The pilot (20 debates, no mistakes) gives exactly 0.5
-everywhere for this reason.
+everywhere for this reason. The score-based test above was added for this reason, because it
+uses all debates.
