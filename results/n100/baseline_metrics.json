@@ -31,26 +31,26 @@
   },
   "B2_gemini": {
     "n": 100,
-    "invalid": 2,
-    "accuracy": 0.95,
-    "macro_f1": 0.9595959595959596,
+    "invalid": 0,
+    "accuracy": 0.96,
+    "macro_f1": 0.96,
     "precision": {
-      "SUPPORTS": 0.9591836734693877,
-      "REFUTES": 0.9795918367346939
+      "SUPPORTS": 0.96,
+      "REFUTES": 0.96
     },
     "recall": {
-      "SUPPORTS": 0.94,
+      "SUPPORTS": 0.96,
       "REFUTES": 0.96
     },
     "f1": {
-      "SUPPORTS": 0.9494949494949495,
-      "REFUTES": 0.9696969696969697
+      "SUPPORTS": 0.96,
+      "REFUTES": 0.96
     },
     "confusion_matrix": [
       [
-        47,
-        1,
-        2
+        48,
+        2,
+        0
       ],
       [
         2,
