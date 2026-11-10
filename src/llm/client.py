@@ -98,8 +98,10 @@ class LLMClient:
                     model=model["model_id"], messages=messages, **params
                 )
             except openai.RateLimitError as e:
+                # the message says which limit we hit (per minute, per day, tokens or requests)
+                log.warning("%s: 429 too many requests: %s", model_name, str(e)[:300])
                 wait = self.wait_time_429(e, attempt)
-                log.warning("%s: 429 too many requests, waiting %.0fs", model_name, wait)
+                log.warning("%s: waiting %.0fs", model_name, wait)
             except (openai.APIConnectionError, openai.APITimeoutError, openai.InternalServerError) as e:
                 wait = self.backoff(attempt)
                 log.warning("%s: %s, waiting %.0fs", model_name, type(e).__name__, wait)
