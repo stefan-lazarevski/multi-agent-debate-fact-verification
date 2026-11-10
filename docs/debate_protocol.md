@@ -77,6 +77,27 @@ prediction is SUPPORTS, otherwise REFUTES. The neutral probability is saved too.
 all evidence sentences joined together, each with its page title. If the input is longer than
 512 tokens the evidence is cut, never the claim.
 
+### Sanity check of the NLI models
+
+On the pilot both NLI models were very confident (usually above 0.99). To check that this is not
+a bug, we gave each of the 10 pilot claims the evidence of a different, unrelated claim. A
+model that really compares claim and evidence should then answer "neutral". What we saw:
+
+- `no_fever` answered **contradiction** (0.996-1.000) for 8 of the 10 unrelated pairs. This is
+  a known property of models trained on SNLI: in SNLI, two sentences that describe different
+  situations were labeled as contradiction, so the model learned "unrelated = contradiction".
+  With our two-class mapping this means `no_fever` predicts REFUTES whenever the evidence does
+  not clearly entail the claim. With gold evidence this is rarely a problem, but it matters if
+  the evidence is retrieved automatically.
+- `with_fever` answered **neutral** for 8 of the 10 pairs, as it should. But for "A monk
+  practices asceticism." it answered entailment (0.95) with evidence about a screenwriter. This
+  suggests the model sometimes judges from the claim alone, a known artifact of models trained on
+  FEVER (Schuster et al., 2019, "Towards Debiasing Fact Verification Models").
+
+So the high confidence is normal for these models and is not a bug: the gold evidence usually
+says almost the same thing as the claim, or the opposite. But the numbers are not calibrated
+probabilities, and we should not read 0.99 as "99% sure".
+
 ## Metrics
 
 For every system: accuracy, precision, recall and F1 per class, macro F1 and the confusion matrix
