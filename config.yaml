@@ -74,4 +74,4 @@ llm:
   max_retries: 6
   backoff_base_seconds: 2
   backoff_max_seconds: 120
-  max_retry_after_seconds: 300   # if we have to wait longer, the daily limit is probably used up
+  max_retry_after_seconds: 1800  # Groq token limits free up over time, so we wait up to 30 min before stopping
