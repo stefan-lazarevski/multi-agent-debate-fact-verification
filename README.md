@@ -86,6 +86,15 @@ python -m scripts.download_fever
 python -m scripts.prepare_data
 ```
 
+Run the experiment on the first N claims of the sample (10 = pilot, 100 = main run):
+
+```bash
+python -m scripts.run_debates --n 100
+python -m scripts.run_judges --n 100
+python -m scripts.evaluate_judges --n 100
+python -m scripts.run_baselines --n 100
+```
+
 Run the tests:
 
 ```bash
@@ -104,8 +113,13 @@ from `.env`.
 | `config.yaml` | Models, providers, rate limits, sample size and seed. |
 | `src/data/` | Loading FEVER, sampling claims, getting evidence from the Wikipedia dump, cleaning the text. |
 | `src/llm/` | API client for all providers, response cache and rate limiter. |
-| `scripts/` | Runnable scripts (download, data preparation, model check). |
+| `src/agents/` | Prompts for debaters, judges and baselines; judge answer checking. |
+| `src/debate/` | Debate schedule (side swaps, speaking order) and running a debate. |
+| `src/baselines/` | Single-LLM baselines (B1, B2) and the NLI baseline (B3). |
+| `src/evaluation/` | Metrics, judge agreement (kappa) and majority vote. |
+| `scripts/` | Runnable scripts (data, model check, debates, judges, baselines, evaluation). |
 | `data/processed/` | The 200-claim sample with cleaned evidence and its statistics. |
+| `results/` | Debates, judgments, baseline predictions and metrics, per sample size (`n10`, `n100`). |
 | `tests/` | Unit tests. |
 | `docs/` | Documentation. |
 
@@ -115,3 +129,7 @@ from `.env`.
 
 - [Data preparation](docs/data_preparation.md): how the claim sample is chosen, how the
   evidence is extracted, and how the FEVER text is cleaned.
+- [Debate protocol and baselines](docs/debate_protocol.md): rounds, side swapping, speaking
+  order and the three baselines.
+- [Grading procedure](docs/grading_procedure.md): the steps every judge follows, the scoring
+  criteria, the JSON check and how the judges are evaluated.
