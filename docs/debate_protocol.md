@@ -57,7 +57,9 @@ pilot debates are exactly the same debates as the first 10 claims of the main ru
 | **B3** | evidence as premise, claim as hypothesis | two DeBERTa NLI models, run locally |
 
 **B1 and B2** use temperature 0 and ask for one word, SUPPORTS or REFUTES. The answer is parsed
-by looking for these words (also SUPPORTED / REFUTED). If neither or both are in the answer, the
+by looking for these words (also SUPPORTED / REFUTED). Gemini sometimes explains first and gives
+the answer on the last line, and the explanation can repeat "supports or refutes", so we look at
+the last line first and only then at the whole answer. If we still find neither or both, the
 prediction is invalid and counts as wrong.
 
 **B3** uses two NLI models:

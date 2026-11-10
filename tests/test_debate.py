@@ -46,6 +46,8 @@ def test_parse_verdict():
     assert parse_verdict("The claim is supported.") == "SUPPORTS"
     assert parse_verdict("SUPPORTS or REFUTES") is None
     assert parse_verdict("I don't know") is None
+    # explanation first, answer on the last line
+    assert parse_verdict("To see if the evidence supports or refutes the claim...\n\nREFUTES") == "REFUTES"
 
 
 def test_metrics_count_invalid_as_wrong():

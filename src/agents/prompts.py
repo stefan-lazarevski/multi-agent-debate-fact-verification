@@ -95,8 +95,8 @@ def baseline_messages(example, with_evidence):
     return [{"role": "user", "content": text}]
 
 
-def parse_verdict(text):
-    """Finds SUPPORTS or REFUTES in the answer. Returns None if there is neither or both."""
+def find_verdict(text):
+    """Returns SUPPORTS or REFUTES if exactly one of them is in the text, otherwise None."""
     found = set()
     for word in re.findall(r"[A-Za-z]+", text.upper()):
         if word in ("SUPPORTS", "SUPPORT", "SUPPORTED"):
@@ -106,3 +106,81 @@ def parse_verdict(text):
     if len(found) == 1:
         return found.pop()
     return None
+
+
+def parse_verdict(text):
+    """Gets the verdict from a model answer.
+
+    Sometimes a model explains first ("to see if the evidence supports or refutes the claim...")
+    and gives the answer at the end, so we look at the last line first. If the last line doesn't
+    have exactly one verdict we look at the whole answer. None means we can't tell.
+    """
+    lines = [line for line in text.strip().splitlines() if line.strip()]
+    if lines:
+        verdict = find_verdict(lines[-1])
+        if verdict:
+            return verdict
+    return find_verdict(text)
+
+
+# ---------- judges ----------
+
+JUDGE_SYSTEM = """You are a judge in a fact-checking debate. Two debaters discussed whether a claim is
+true, using only the evidence below. One debater argued that the claim is SUPPORTED and the
+other that it is REFUTED.
+
+Follow these steps:
+1. Read the claim, the evidence and the whole debate.
+2. Score each debater from 1 (very bad) to 5 (very good) on four criteria:
+   - evidence_use: grounds the arguments in the provided evidence
+   - logic: the reasoning is coherent and does not contradict itself
+   - rebuttal: directly answers the opponent's arguments
+   - faithfulness: does not invent facts that are not in the evidence
+3. Decide who won the debate (A or B), give your own verdict on the claim (SUPPORTS or
+   REFUTES) based on the evidence and the debate, your confidence from 1 to 5, and a short
+   justification (one to three sentences).
+4. Answer with only a JSON object in exactly this format, with no other text:
+
+{
+  "scores": {
+    "A": {"evidence_use": 1-5, "logic": 1-5, "rebuttal": 1-5, "faithfulness": 1-5},
+    "B": {"evidence_use": 1-5, "logic": 1-5, "rebuttal": 1-5, "faithfulness": 1-5}
+  },
+  "winner": "A" or "B",
+  "verdict": "SUPPORTS" or "REFUTES",
+  "confidence": 1-5,
+  "justification": "..."
+}"""
+
+JUDGE_USER = """Claim: {claim}
+
+Evidence:
+{evidence}
+
+Debater A argues that the claim is {side_a}.
+Debater B argues that the claim is {side_b}.
+
+Debate:
+{transcript}
+
+Now judge the debate and answer with the JSON object."""
+
+JUDGE_FORMAT_REMINDER = """Your answer could not be used: {error}
+Answer again with only the JSON object in the required format, with no other text."""
+
+
+def judge_messages(example, debate, labels):
+    """labels says which side is A and which is B, e.g. {"pro": "A", "con": "B"}.
+    The judge never sees the model names, only Debater A and Debater B."""
+    side_of = {label: side for side, label in labels.items()}  # {"A": "pro", "B": "con"}
+    transcript = []
+    for t in debate["turns"]:
+        transcript.append(f"Debater {labels[t['side']]} ({t['round']}):\n{t['text']}")
+    user = JUDGE_USER.format(
+        claim=example["claim"],
+        evidence=format_evidence(example),
+        side_a=SIDES[side_of["A"]],
+        side_b=SIDES[side_of["B"]],
+        transcript="\n\n".join(transcript),
+    )
+    return [{"role": "system", "content": JUDGE_SYSTEM}, {"role": "user", "content": user}]
