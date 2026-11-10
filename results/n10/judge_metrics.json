@@ -1,0 +1,148 @@
+{
+  "judges": {
+    "gemini": {
+      "n": 20,
+      "invalid": 0,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "precision": {
+        "SUPPORTS": 1.0,
+        "REFUTES": 1.0
+      },
+      "recall": {
+        "SUPPORTS": 1.0,
+        "REFUTES": 1.0
+      },
+      "f1": {
+        "SUPPORTS": 1.0,
+        "REFUTES": 1.0
+      },
+      "confusion_matrix": [
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0
+        ]
+      ],
+      "failed_json": 0,
+      "winner_is_correct_side": 1.0,
+      "verdict_matches_winner": 1.0
+    },
+    "gpt_oss": {
+      "n": 20,
+      "invalid": 0,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "precision": {
+        "SUPPORTS": 1.0,
+        "REFUTES": 1.0
+      },
+      "recall": {
+        "SUPPORTS": 1.0,
+        "REFUTES": 1.0
+      },
+      "f1": {
+        "SUPPORTS": 1.0,
+        "REFUTES": 1.0
+      },
+      "confusion_matrix": [
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0
+        ]
+      ],
+      "failed_json": 0,
+      "winner_is_correct_side": 1.0,
+      "verdict_matches_winner": 1.0
+    },
+    "qwen": {
+      "n": 20,
+      "invalid": 0,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "precision": {
+        "SUPPORTS": 1.0,
+        "REFUTES": 1.0
+      },
+      "recall": {
+        "SUPPORTS": 1.0,
+        "REFUTES": 1.0
+      },
+      "f1": {
+        "SUPPORTS": 1.0,
+        "REFUTES": 1.0
+      },
+      "confusion_matrix": [
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0
+        ]
+      ],
+      "failed_json": 0,
+      "winner_is_correct_side": 1.0,
+      "verdict_matches_winner": 1.0
+    },
+    "jury (majority)": {
+      "n": 20,
+      "invalid": 0,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "precision": {
+        "SUPPORTS": 1.0,
+        "REFUTES": 1.0
+      },
+      "recall": {
+        "SUPPORTS": 1.0,
+        "REFUTES": 1.0
+      },
+      "f1": {
+        "SUPPORTS": 1.0,
+        "REFUTES": 1.0
+      },
+      "confusion_matrix": [
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0
+        ]
+      ]
+    }
+  },
+  "agreement": {
+    "debates": 20,
+    "verdict_fleiss": 1.0,
+    "verdict_cohen": {
+      "gemini vs gpt_oss": 1.0,
+      "gemini vs qwen": 1.0,
+      "gpt_oss vs qwen": 1.0
+    },
+    "winner_fleiss": 1.0,
+    "winner_cohen": {
+      "gemini vs gpt_oss": 1.0,
+      "gemini vs qwen": 1.0,
+      "gpt_oss vs qwen": 1.0
+    }
+  }
+}
