@@ -46,6 +46,23 @@ roles:
   debaters: [gemini, gpt_oss]
   judges: [gemini, gpt_oss, qwen]
 
+debate:
+  rounds: [opening, rebuttal, closing]
+  word_limit: 150
+  temperature: 0.7
+  max_tokens: 1024    # gpt-oss counts its reasoning in this too, so it can't be too small
+
+baselines:
+  models: [gemini, gpt_oss, qwen]
+  temperature: 0
+  max_tokens: 1024
+
+nli:
+  batch_size: 8
+  models:
+    no_fever: cross-encoder/nli-deberta-v3-large                         # trained on MNLI + SNLI
+    with_fever: MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli  # trained on FEVER too, so its score is inflated
+
 llm:
   cache_path: cache/llm_cache.jsonl
   timeout_seconds: 120
