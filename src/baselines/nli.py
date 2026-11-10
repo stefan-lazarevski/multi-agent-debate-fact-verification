@@ -1,5 +1,11 @@
-import torch
-from transformers import AutoModelForSequenceClassification, AutoTokenizer
+import os
+
+# on Windows the huggingface cache can't use symlinks without admin rights, it still works
+# but prints a long warning for every file
+os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+
+import torch  # noqa: E402
+from transformers import AutoModelForSequenceClassification, AutoTokenizer  # noqa: E402
 
 # B3: a classic NLI model. The evidence is the premise and the claim is the hypothesis.
 # NLI models have 3 classes (entailment, neutral, contradiction) but our task has only 2,
