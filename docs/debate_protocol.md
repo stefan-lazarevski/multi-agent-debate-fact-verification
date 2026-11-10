@@ -1,0 +1,83 @@
+# Debate protocol and baselines
+
+How the debates are run (`src/debate/`, `src/agents/prompts.py`) and how the baselines work
+(`src/baselines/`). All settings are in the `debate`, `baselines` and `nli` parts of `config.yaml`.
+
+## Debaters
+
+| Debater | Model | Provider |
+|---|---|---|
+| Google family | `gemini-3.5-flash-lite` | Google AI Studio |
+| OpenAI family | `openai/gpt-oss-120b` (reasoning effort `low`) | Groq |
+
+- **PRO** argues that the claim is SUPPORTED by the evidence, **CON** that it is REFUTED. The
+  sides are given regardless of the true label, so in every debate one debater defends the
+  wrong answer.
+- Both debaters get the claim and the cleaned gold evidence sentences (numbered, with the page
+  title in front). They are told to use only this evidence and not to make up facts.
+- Temperature 0.7 for the debaters. Every response is cached, so a debate is exactly the same
+  when the scripts are run again.
+
+## Rounds
+
+Three rounds: **opening**, **rebuttal** and **closing**. In every round both debaters speak once,
+so a debate has 6 turns. Each debater sees everything that was said before its turn. Every turn
+should be under 150 words (this is in the prompt; `max_tokens` is 1024 because gpt-oss also
+counts its hidden reasoning in it).
+
+The debaters see the sides as "PRO" and "CON" only. Model names are never in any prompt.
+
+## Side swapping
+
+Every claim is debated twice:
+
+1. Gemini = PRO, gpt-oss = CON
+2. gpt-oss = PRO, Gemini = CON
+
+If a judge always picks the same model, no matter which side it argues, that is a preference for
+the model. If it picks the same side no matter which model argues it, that is a preference for
+the side.
+
+## Speaking order
+
+Who speaks first is random but balanced (`src/debate/schedule.py`). The claims of each label are
+taken in pairs, and for each of the two side assignments one claim of the pair gets PRO first and
+the other CON first. Because of this, in the first 10, 100 or 200 claims PRO and CON speak first
+equally often, for both side assignments and both labels. This lets us measure position bias.
+
+Each pair has its own random generator seeded with the global seed and the claim id, so the
+pilot debates are exactly the same debates as the first 10 claims of the main run.
+
+## Baselines
+
+| | Input | Models |
+|---|---|---|
+| **B1** | claim only (the model must use its own knowledge) | Gemini, gpt-oss, Qwen |
+| **B2** | claim + the same gold evidence as the debaters | Gemini, gpt-oss, Qwen |
+| **B3** | evidence as premise, claim as hypothesis | two DeBERTa NLI models, run locally |
+
+**B1 and B2** use temperature 0 and ask for one word, SUPPORTS or REFUTES. The answer is parsed
+by looking for these words (also SUPPORTED / REFUTED). If neither or both are in the answer, the
+prediction is invalid and counts as wrong.
+
+**B3** uses two NLI models:
+
+| Name | Model | Trained on |
+|---|---|---|
+| `no_fever` | `cross-encoder/nli-deberta-v3-large` | MNLI, SNLI |
+| `with_fever` | `MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli` | MNLI, FEVER-NLI, ANLI, LingNLI, WANLI |
+
+The second model was trained on data made from FEVER, so it has seen claims and evidence very
+similar to ours and its score is inflated. `no_fever` is the fair B3 baseline, and `with_fever`
+shows how big the effect of training on FEVER is.
+
+NLI models predict three classes (entailment, neutral, contradiction) but our task has only two.
+We compare only the entailment and contradiction probabilities: if entailment is higher the
+prediction is SUPPORTS, otherwise REFUTES. The neutral probability is saved too. The premise is
+all evidence sentences joined together, each with its page title. If the input is longer than
+512 tokens the evidence is cut, never the claim.
+
+## Metrics
+
+For every system: accuracy, precision, recall and F1 per class, macro F1 and the confusion matrix
+(`src/evaluation/metrics.py`, using scikit-learn).
