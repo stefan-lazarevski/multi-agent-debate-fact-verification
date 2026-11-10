@@ -1,6 +1,7 @@
 import itertools
 
-from src.evaluation.bias import label_bias, mcnemar, position_bias, proportion, self_preference, side_bias
+from src.evaluation.bias import (label_bias, mcnemar, position_bias, proportion, score_preference,
+                                 self_preference, side_bias)
 
 
 def make_judgments(judge, pick):
@@ -66,3 +67,34 @@ def test_proportion_and_mcnemar():
     assert proportion(0, 0)["rate"] is None
     assert mcnemar(0, 0)["p_value"] is None
     assert mcnemar(10, 0)["p_value"] < 0.01
+
+
+def add_scores(judgments, bonus_model=None, bonus=0.0):
+    """Gives the winner 5s and the loser 2s, plus `bonus` for `bonus_model` (capped at 5)."""
+    for j in judgments:
+        scores = {}
+        for side, label in j["labels"].items():
+            value = 5 if side == j["winner_side"] else 2
+            if j[side] == bonus_model:
+                value = min(5, value + bonus)
+            scores[label] = {"evidence_use": value, "logic": value, "rebuttal": value, "faithfulness": value}
+        j["judgment"]["scores"] = scores
+    return judgments
+
+
+def test_score_preference_fair_judge():
+    js = add_scores(make_judgments("gemini", correct_side)) + add_scores(make_judgments("qwen", correct_side))
+    r = score_preference(js, "gemini", "gemini", "gpt_oss", "qwen")
+    assert r["n"] == 80
+    assert r["difference"]["mean"] == 0 and r["wilcoxon_p"] is None
+
+
+def test_score_preference_finds_small_bias_without_wrong_winners():
+    # the judge always picks the correct side, so the winner-based tests see nothing,
+    # but it gives its own model +1 point when that model loses
+    biased = add_scores(make_judgments("gemini", correct_side), bonus_model="gemini", bonus=1)
+    fair = add_scores(make_judgments("qwen", correct_side))
+    assert self_preference(biased + fair, "gemini", "gemini", "gpt_oss", "qwen")["own_model_wins"]["rate"] == 0.5
+    r = score_preference(biased + fair, "gemini", "gemini", "gpt_oss", "qwen")
+    assert r["difference"]["mean"] == 0.5  # +1 in the 40 debates where gemini lost, 0 in the other 40
+    assert r["wilcoxon_p"] < 0.001
