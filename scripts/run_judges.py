@@ -50,7 +50,7 @@ def main():
                 judgments.append(judge_debate(client, examples[debate["claim_id"]], debate, judge,
                                               config["judging"], config["seed"]))
             print(f"[{i}/{len(debates)}] {debate['debate_id']} judged", flush=True)
-    except QuotaExhausted as e:
+    except (QuotaExhausted, RuntimeError) as e:  # RuntimeError = request kept failing, e.g. no internet
         print(f"\nStopped: {e}\nRun the script again later, the finished calls are cached.")
 
     with open(os.path.join(out_dir, "judgments.jsonl"), "w", encoding="utf-8", newline="\n") as f:

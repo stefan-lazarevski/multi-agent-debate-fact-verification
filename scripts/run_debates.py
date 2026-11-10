@@ -45,7 +45,8 @@ def main():
             debates.append(result)
             new_calls = sum(not t["cached"] for t in result["turns"])
             print(f"[{i}/{len(schedule)}] {debate['debate_id']} done ({new_calls} new API calls)", flush=True)
-    except QuotaExhausted as e:
+    except (QuotaExhausted, RuntimeError) as e:
+        # RuntimeError = the request kept failing (e.g. no internet); save what we have anyway
         print(f"\nStopped: {e}")
         print(f"{len(debates)}/{len(schedule)} debates finished, run the script again later.")
 

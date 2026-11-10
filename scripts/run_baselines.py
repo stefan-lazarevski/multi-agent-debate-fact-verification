@@ -45,7 +45,7 @@ def main():
                 for ex in sample:
                     predictions.append(run_llm_baseline(client, ex, model, with_evidence, config["baselines"]))
                 print(f"done: {'B2' if with_evidence else 'B1'} {model}", flush=True)
-    except QuotaExhausted as e:
+    except (QuotaExhausted, RuntimeError) as e:  # RuntimeError = request kept failing, e.g. no internet
         print(f"\nStopped: {e}\nRun the script again later, the finished calls are cached.")
 
     if not args.skip_nli:
