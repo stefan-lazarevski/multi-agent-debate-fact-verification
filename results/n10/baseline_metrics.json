@@ -1,0 +1,242 @@
+{
+  "B1_gemini": {
+    "n": 10,
+    "invalid": 0,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "precision": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "recall": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "f1": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "confusion_matrix": [
+      [
+        5,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        0
+      ]
+    ]
+  },
+  "B2_gemini": {
+    "n": 10,
+    "invalid": 0,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "precision": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "recall": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "f1": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "confusion_matrix": [
+      [
+        5,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        0
+      ]
+    ]
+  },
+  "B1_gpt_oss": {
+    "n": 10,
+    "invalid": 0,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "precision": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "recall": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "f1": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "confusion_matrix": [
+      [
+        5,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        0
+      ]
+    ]
+  },
+  "B2_gpt_oss": {
+    "n": 10,
+    "invalid": 0,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "precision": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "recall": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "f1": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "confusion_matrix": [
+      [
+        5,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        0
+      ]
+    ]
+  },
+  "B1_qwen": {
+    "n": 10,
+    "invalid": 0,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "precision": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "recall": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "f1": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "confusion_matrix": [
+      [
+        5,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        0
+      ]
+    ]
+  },
+  "B2_qwen": {
+    "n": 10,
+    "invalid": 0,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "precision": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "recall": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "f1": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "confusion_matrix": [
+      [
+        5,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        0
+      ]
+    ]
+  },
+  "B3_no_fever": {
+    "n": 10,
+    "invalid": 0,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "precision": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "recall": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "f1": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "confusion_matrix": [
+      [
+        5,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        0
+      ]
+    ]
+  },
+  "B3_with_fever": {
+    "n": 10,
+    "invalid": 0,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "precision": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "recall": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "f1": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 1.0
+    },
+    "confusion_matrix": [
+      [
+        5,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        0
+      ]
+    ]
+  }
+}
