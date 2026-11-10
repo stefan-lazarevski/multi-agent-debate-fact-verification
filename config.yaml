@@ -57,6 +57,11 @@ baselines:
   temperature: 0
   max_tokens: 1024
 
+judging:
+  temperature: 0
+  max_tokens: 1024
+  format_retries: 1   # if the JSON is not valid we ask once more with a format reminder
+
 nli:
   batch_size: 8
   models:
