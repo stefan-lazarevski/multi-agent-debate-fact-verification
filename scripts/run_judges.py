@@ -2,6 +2,7 @@
 
 python -m scripts.run_judges --n 10
 python -m scripts.run_judges --n 100
+python -m scripts.run_judges --n 100 --judges gemini qwen   (only some judges)
 
 Needs results/n{N}/debates.jsonl from run_debates.py. Like the other scripts it uses the
 cache, so it can be stopped and started again. Results go to results/n{N}/judgments.jsonl.
@@ -22,6 +23,7 @@ from src.llm import LLMClient, QuotaExhausted
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--n", type=int, default=10, help="number of claims")
+    parser.add_argument("--judges", nargs="+", help="run only these judges (default: all from config.yaml)")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
     for name in ("httpx", "httpx2"):
@@ -36,10 +38,15 @@ def main():
     if len(debates) < expected:
         print(f"warning: only {len(debates)}/{expected} debates are finished, judging only those")
 
+    # gpt-oss has a small daily token limit on Groq, so it can be useful to run the other
+    # judges first. The output file only has the judges of this run, so at the end run it
+    # once without --judges: everything that is already done comes from the cache.
+    run_now = args.judges or config["roles"]["judges"]
+
     judgments = []
     try:
         for i, debate in enumerate(debates, start=1):
-            for judge in config["roles"]["judges"]:
+            for judge in run_now:
                 judgments.append(judge_debate(client, examples[debate["claim_id"]], debate, judge,
                                               config["judging"], config["seed"]))
             print(f"[{i}/{len(debates)}] {debate['debate_id']} judged", flush=True)
