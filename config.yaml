@@ -16,15 +16,12 @@ providers:
   groq:
     base_url: https://api.groq.com/openai/v1
     api_key_env: GROQ_API_KEY
-  openrouter:                    # only as backup, 50 requests/day for free
-    base_url: https://openrouter.ai/api/v1
-    api_key_env: OPENROUTER_API_KEY
 
 # limits are a bit lower than the free tier limits (Groq has separate limits per model)
 models:
   gemini:
     provider: google
-    model_id: gemini-3.5-flash-lite   # 2.5-flash-lite gives 404 now (checked 2026-11-10)
+    model_id: gemini-3.5-flash-lite
     family: google
     limits: {requests_per_minute: 14, tokens_per_minute: 200000}
     params: {}
@@ -35,7 +32,7 @@ models:
     limits: {requests_per_minute: 28, tokens_per_minute: 7500}
     params:
       reasoning_effort: low           # it's a reasoning model, this saves tokens
-  qwen:                               # neutral judge, llama-3.3-70b was removed from Groq
+  qwen:                               # neutral judge
     provider: groq
     model_id: qwen/qwen3.8-27b
     family: alibaba

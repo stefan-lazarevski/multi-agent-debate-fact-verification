@@ -18,12 +18,9 @@ class QuotaExhausted(Exception):
 
 
 class LLMClient:
-    """One client for all models.
-
-    Google AI Studio, Groq and OpenRouter all have an OpenAI compatible API, so we
-    use the openai package for all of them and only change base_url and the key.
-    Models are called by their name in config.yaml (gemini, gpt_oss, llama).
-    """
+    """One client for all models. Google AI Studio and Groq both have an OpenAI compatible API,
+    so we use the openai package for both and only change base_url and the key.
+    Models are called by their name in config.yaml (gemini, gpt_oss, qwen)."""
 
     def __init__(self, config):
         self.config = config
@@ -59,10 +56,8 @@ class LLMClient:
 
     def chat(self, model_name, messages, temperature=None, max_tokens=None, tag=None, use_cache=True):
         """Send messages to a model and return a dict with the answer ("text") and some info.
-
-        tag is only saved for us to know where the call came from, e.g. "pilot/claim_5".
-        use_cache=False is only for check_models.py where we want a real request.
-        """
+        tag is saved with the response so we know where a call came from.
+        use_cache=False is only for check_models.py where we want a real request."""
         model = self.config["models"][model_name]
         params = dict(model.get("params") or {})
         if temperature is not None:
