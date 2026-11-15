@@ -1,0 +1,213 @@
+{
+  "summary": {
+    "judge_gemini": {
+      "items": 200,
+      "errors": 7,
+      "false_supports": 0,
+      "false_refutes": 7,
+      "invalid": 0
+    },
+    "judge_gpt_oss": {
+      "items": 200,
+      "errors": 12,
+      "false_supports": 0,
+      "false_refutes": 12,
+      "invalid": 0
+    },
+    "judge_qwen": {
+      "items": 200,
+      "errors": 9,
+      "false_supports": 0,
+      "false_refutes": 9,
+      "invalid": 0
+    },
+    "jury": {
+      "items": 200,
+      "errors": 9,
+      "false_supports": 0,
+      "false_refutes": 9,
+      "invalid": 0
+    },
+    "B1_gemini": {
+      "items": 100,
+      "errors": 13,
+      "false_supports": 5,
+      "false_refutes": 8,
+      "invalid": 0
+    },
+    "B2_gemini": {
+      "items": 100,
+      "errors": 4,
+      "false_supports": 2,
+      "false_refutes": 2,
+      "invalid": 0
+    },
+    "B1_gpt_oss": {
+      "items": 100,
+      "errors": 14,
+      "false_supports": 3,
+      "false_refutes": 11,
+      "invalid": 0
+    },
+    "B2_gpt_oss": {
+      "items": 100,
+      "errors": 2,
+      "false_supports": 0,
+      "false_refutes": 2,
+      "invalid": 0
+    },
+    "B1_qwen": {
+      "items": 100,
+      "errors": 18,
+      "false_supports": 8,
+      "false_refutes": 10,
+      "invalid": 0
+    },
+    "B2_qwen": {
+      "items": 100,
+      "errors": 6,
+      "false_supports": 5,
+      "false_refutes": 1,
+      "invalid": 0
+    },
+    "B3_no_fever": {
+      "items": 100,
+      "errors": 6,
+      "false_supports": 3,
+      "false_refutes": 3,
+      "invalid": 0
+    },
+    "B3_with_fever": {
+      "items": 100,
+      "errors": 1,
+      "false_supports": 0,
+      "false_refutes": 1,
+      "invalid": 0
+    }
+  },
+  "debate_vs_single": {
+    "gemini": {
+      "only_single_right_false_refutes": 4,
+      "only_debate_right_false_supports": 4,
+      "both_wrong": 3,
+      "only_debate_right_false_refutes": 1
+    },
+    "gpt_oss": {
+      "only_single_right_false_refutes": 8,
+      "both_wrong": 4
+    },
+    "qwen": {
+      "only_single_right_false_refutes": 7,
+      "only_debate_right_false_supports": 10,
+      "both_wrong": 2
+    }
+  },
+  "persuaded_by": {
+    "gemini": {
+      "gpt_oss": 3,
+      "gemini": 4
+    },
+    "gpt_oss": {
+      "gpt_oss": 5,
+      "gemini": 7
+    },
+    "qwen": {
+      "gpt_oss": 5,
+      "gemini": 4
+    }
+  },
+  "hard_claims": {
+    "162837": [
+      "judge_gemini (gemini_pro)",
+      "judge_gpt_oss (gemini_pro)",
+      "judge_qwen (gemini_pro)",
+      "judge_gpt_oss (gpt_oss_pro)",
+      "judge_qwen (gpt_oss_pro)",
+      "jury (gemini_pro)",
+      "jury (gpt_oss_pro)",
+      "B2_gemini",
+      "B2_gpt_oss",
+      "B2_qwen",
+      "B3_no_fever",
+      "B3_with_fever"
+    ],
+    "23588": [
+      "judge_gemini (gemini_pro)",
+      "judge_gpt_oss (gemini_pro)",
+      "judge_qwen (gemini_pro)",
+      "judge_gemini (gpt_oss_pro)",
+      "judge_gpt_oss (gpt_oss_pro)",
+      "judge_qwen (gpt_oss_pro)",
+      "jury (gemini_pro)",
+      "jury (gpt_oss_pro)",
+      "B2_gemini",
+      "B2_gpt_oss"
+    ],
+    "24448": [
+      "judge_gemini (gemini_pro)",
+      "judge_gpt_oss (gemini_pro)",
+      "judge_qwen (gemini_pro)",
+      "judge_gemini (gpt_oss_pro)",
+      "judge_gpt_oss (gpt_oss_pro)",
+      "judge_qwen (gpt_oss_pro)",
+      "jury (gemini_pro)",
+      "jury (gpt_oss_pro)"
+    ],
+    "129239": [
+      "judge_gemini (gpt_oss_pro)",
+      "judge_gpt_oss (gpt_oss_pro)",
+      "judge_qwen (gpt_oss_pro)",
+      "jury (gpt_oss_pro)"
+    ],
+    "117862": [
+      "judge_gpt_oss (gemini_pro)",
+      "judge_qwen (gemini_pro)",
+      "judge_gpt_oss (gpt_oss_pro)",
+      "jury (gemini_pro)"
+    ],
+    "46309": [
+      "judge_gemini (gpt_oss_pro)",
+      "judge_gpt_oss (gpt_oss_pro)",
+      "jury (gpt_oss_pro)"
+    ],
+    "75232": [
+      "B2_gemini",
+      "B2_qwen",
+      "B3_no_fever"
+    ],
+    "99971": [
+      "judge_gpt_oss (gemini_pro)",
+      "judge_gpt_oss (gpt_oss_pro)"
+    ],
+    "4132": [
+      "judge_qwen (gemini_pro)"
+    ],
+    "88385": [
+      "B2_gemini"
+    ],
+    "160595": [
+      "B2_qwen"
+    ],
+    "39615": [
+      "B2_qwen"
+    ],
+    "53825": [
+      "B2_qwen"
+    ],
+    "146157": [
+      "B2_qwen"
+    ],
+    "78982": [
+      "B3_no_fever"
+    ],
+    "42173": [
+      "B3_no_fever"
+    ],
+    "204356": [
+      "B3_no_fever"
+    ],
+    "46959": [
+      "B3_no_fever"
+    ]
+  }
+}

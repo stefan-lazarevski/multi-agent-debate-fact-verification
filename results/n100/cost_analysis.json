@@ -1,0 +1,62 @@
+{
+  "B1_gemini": {
+    "calls": 1,
+    "tokens": 57.49,
+    "accuracy": 0.87
+  },
+  "B2_gemini": {
+    "calls": 1,
+    "tokens": 131.04,
+    "accuracy": 0.96
+  },
+  "B1_gpt_oss": {
+    "calls": 1,
+    "tokens": 168.08,
+    "accuracy": 0.86
+  },
+  "B2_gpt_oss": {
+    "calls": 1,
+    "tokens": 233.52,
+    "accuracy": 0.98
+  },
+  "B1_qwen": {
+    "calls": 1,
+    "tokens": 61.71,
+    "accuracy": 0.82
+  },
+  "B2_qwen": {
+    "calls": 1,
+    "tokens": 143.75,
+    "accuracy": 0.94
+  },
+  "B3_no_fever": {
+    "calls": 0,
+    "tokens": 0,
+    "accuracy": 0.94
+  },
+  "B3_with_fever": {
+    "calls": 0,
+    "tokens": 0,
+    "accuracy": 0.99
+  },
+  "debate + judge gemini": {
+    "calls": 7,
+    "tokens": 6400.245000000001,
+    "accuracy": 0.965
+  },
+  "debate + judge gpt_oss": {
+    "calls": 7,
+    "tokens": 6479.3,
+    "accuracy": 0.94
+  },
+  "debate + judge qwen": {
+    "calls": 7,
+    "tokens": 6473.465,
+    "accuracy": 0.955
+  },
+  "debate + jury of 3": {
+    "calls": 9,
+    "tokens": 9787.470000000001,
+    "accuracy": 0.955
+  }
+}
