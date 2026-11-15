@@ -37,8 +37,7 @@ json only for our pages. It takes about one minute.
 Each page has a `lines` field with one sentence per line: `number<TAB>sentence<TAB>links...`.
 
 For every claim we use all different evidence sentences from all of its evidence sets. Most claims
-have 1 or 2 sentences. We also save the original evidence sets (`evidence_sets`) in case we want to
-change this later.
+have 1 or 2 sentences. The original evidence sets are saved too (`evidence_sets`).
 
 ## Cleaning the text
 

@@ -69,8 +69,8 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Keys: [Google AI Studio](https://aistudio.google.com/apikey),
-[Groq](https://console.groq.com/keys) and optionally [OpenRouter](https://openrouter.ai/keys).
+Keys: [Google AI Studio](https://aistudio.google.com/apikey) and
+[Groq](https://console.groq.com/keys).
 
 Check that all models in `config.yaml` respond:
 
@@ -96,6 +96,15 @@ python -m scripts.analyze_bias --n 100
 python -m scripts.run_baselines --n 100
 ```
 
+Further analyses of the finished run (no API calls; the transcript analysis runs two small
+local models):
+
+```bash
+python -m scripts.analyze_errors --n 100
+python -m scripts.analyze_cost --n 100
+python -m scripts.analyze_transcripts --n 100
+```
+
 Run the tests:
 
 ```bash
@@ -117,7 +126,8 @@ from `.env`.
 | `src/agents/` | Prompts for debaters, judges and baselines; judge answer checking. |
 | `src/debate/` | Debate schedule (side swaps, speaking order) and running a debate. |
 | `src/baselines/` | Single-LLM baselines (B1, B2) and the NLI baseline (B3). |
-| `src/evaluation/` | Metrics, judge agreement (kappa), majority vote and bias tests. |
+| `src/evaluation/` | Metrics, judge agreement (kappa), majority vote, bias tests and error analysis. |
+| `src/analysis/` | Linguistic analysis of the debate transcripts (hedging, faithfulness, stance, similarity). |
 | `scripts/` | Runnable scripts (data, model check, debates, judges, baselines, evaluation). |
 | `data/processed/` | The 200-claim sample with cleaned evidence and its statistics. |
 | `results/` | Debates, judgments, baseline predictions and metrics, per sample size (`n10`, `n100`). |
@@ -136,3 +146,7 @@ from `.env`.
   criteria, the JSON check and how the judges are evaluated.
 - [Judge bias analysis](docs/bias_analysis.md): self-preference, position, label and side bias
   and the statistical tests.
+- [Error and cost analysis](docs/error_and_cost_analysis.md): which claims go wrong and in which
+  direction, and how many calls and tokens each system needs.
+- [Linguistic analysis](docs/linguistic_analysis.md): hedging, faithfulness, stance and
+  convergence in the debate transcripts.
