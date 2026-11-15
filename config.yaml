@@ -65,6 +65,11 @@ nli:
     no_fever: cross-encoder/nli-deberta-v3-large                         # trained on MNLI + SNLI
     with_fever: MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli  # trained on FEVER too, so its score is inflated
 
+analysis:   # transcript analysis, local models
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  stance_model: no_fever   # the FEVER model can judge from the claim alone
+  batch_size: 8
+
 llm:
   cache_path: cache/llm_cache.jsonl
   timeout_seconds: 120
