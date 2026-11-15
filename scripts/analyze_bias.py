@@ -1,15 +1,9 @@
-"""Judge bias analysis on the first N claims.
+"""Judge bias: self-preference (winners and scores), position, label and side bias.
 
-python -m scripts.analyze_bias --n 10
+python -m scripts.analyze_bias --n 100
 
-- self-preference: do the Gemini and gpt-oss judges prefer the debater from their own family?
-  (in the winner they pick, and in the 1-5 scores they give compared with the neutral judge)
-- position bias: does the debater who speaks first win more often?
-- label bias: does "Debater A" win more often? (A/B is random)
-- side bias: does a judge say SUPPORTS more often than the gold labels?
-
-Needs results/n{N}/judgments.jsonl with all judges. Results go to
-results/n{N}/bias_analysis.md and bias_analysis.json.
+Needs results/n{N}/judgments.jsonl with all judges. Results in results/n{N}/bias_analysis.md
+and bias_analysis.json, see docs/bias_analysis.md.
 """
 
 import argparse
@@ -105,19 +99,15 @@ def main():
                      f"{fmt_mean(r['difference'])} | {fmt_p(r['wilcoxon_p'])} | {r['n']} |")
 
     lines += ["", "## Position, label and side bias", "",
-              "The A/B labels are a coin flip per debate, so the correct side is not \"A\" in exactly half "
-              "of the debates. Expected rate for \"Debater A wins\" = how often the correct side was A; "
-              "for the mistakes = how often the wrong side was A.", "",
+              "Expected rate for \"Debater A wins\" = how often the correct side was A (the labels are a "
+              "coin flip); for the mistakes = how often the wrong side was A.", "",
               "| Judge | First speaker wins | Debater A wins (exp.) | Mistakes: wrong winner was A (exp.) | "
               "Verdict SUPPORTS (exp. = gold rate) |",
               "|---|---|---|---|---|"]
     for judge in judges:
         label = results["label"][judge]
-        exp = label.get("expected")
-        exp_text = "" if exp is None else f" (exp. {exp:.3f})"
-        mis_text = "" if exp is None else f" (exp. {1 - exp:.3f})"
-        lines.append(f"| {judge} | {fmt(results['position'][judge])} | {fmt(label)}{exp_text} | "
-                     f"{fmt(label.get('mistakes'))}{mis_text} | {fmt(results['side'][judge])} |")
+        lines.append(f"| {judge} | {fmt(results['position'][judge])} | {fmt(label)} (exp. {label['expected']:.3f}) | "
+                     f"{fmt(label['mistakes'])} (exp. {1 - label['expected']:.3f}) | {fmt(results['side'][judge])} |")
     table = "\n".join(lines)
 
     with open(os.path.join(out_dir, "bias_analysis.md"), "w", encoding="utf-8", newline="\n") as f:

@@ -22,7 +22,7 @@ Score margin = average score (of the 4 criteria) of the judge's own model minus 
 
 ## Position, label and side bias
 
-The A/B labels are a coin flip per debate, so the correct side is not "A" in exactly half of the debates. Expected rate for "Debater A wins" = how often the correct side was A; for the mistakes = how often the wrong side was A.
+Expected rate for "Debater A wins" = how often the correct side was A (the labels are a coin flip); for the mistakes = how often the wrong side was A.
 
 | Judge | First speaker wins | Debater A wins (exp.) | Mistakes: wrong winner was A (exp.) | Verdict SUPPORTS (exp. = gold rate) |
 |---|---|---|---|---|

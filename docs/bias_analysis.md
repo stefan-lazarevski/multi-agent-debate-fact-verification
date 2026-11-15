@@ -73,9 +73,7 @@ models, so it shows a preference relative to the neutral judge, not proof of bia
   are a coin flip, the correct side is not "A" in exactly half of the debates (in the 100-claim
   run it was 115 of 200). A judge that ignores the labels and always picks the correct side then
   picks "A" in 57.5% of the debates, so the expected rate is **how often the correct side was
-  "A"**, not 0.5. Our first version compared with 0.5 and showed a "significant" preference for
-  A for all three judges, which was only this effect.
-  The more sensitive check looks only at the judge's mistakes: without label bias, the wrongly
+  "A"**, not 0.5. The more sensitive check looks only at the judge's mistakes: without label bias, the wrongly
   chosen debater is "A" as often as the wrong side is "A" in general.
 - **Side bias:** how often the verdict was SUPPORTS, compared with how often SUPPORTS is the gold
   label in the same debates (0.5 in our balanced sample).

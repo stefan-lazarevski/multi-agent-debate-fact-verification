@@ -40,27 +40,14 @@ def valid_judgments(judgments, judge):
 
 def self_preference(judgments, judge, own_model, other_model, neutral_judge):
     """Does `judge` pick the debater from its own model family more often than it should?
-
-    Every claim is debated twice and each model argues the correct side exactly once, so a judge
-    that always picks the correct side picks each model in 50% of the debates. We look at it in
-    four ways:
-
-    1. own_model_wins: how often the judge's own model won (expected 0.5).
-    2. wrong_side_wins: how often a model won although it argued the WRONG side, separately for
-       the judge's own model and the other model. Self-preference shows up as more wrong-side
-       wins for the own model.
-    3. swap_pairs: for each claim, the judge saw the same two models on opposite sides. If it
-       picked the same model in both debates, it ignored which side was right. Without bias this
-       should happen as often for the own model as for the other model (sign test, expected 0.5).
-    4. vs_neutral: the same debates seen by the neutral judge. McNemar's test on the debates
-       where exactly one of the two judges picked `own_model`.
-    """
+    Four checks (see docs/bias_analysis.md): own model wins, wins while arguing the wrong side,
+    swap pairs where the same model won twice, and McNemar against the neutral judge."""
     mine = valid_judgments(judgments, judge)
 
     own_wins = sum(j["winner_model"] == own_model for j in mine)
 
     def wrong_side_wins(model):
-        argued_wrong = [j for j in mine if wrong_side_of(j) == model_side(j, model)]
+        argued_wrong = [j for j in mine if correct_side_of(j) != model_side(j, model)]
         # no test here, the two rates (own vs other model) are compared with each other
         return proportion(sum(j["winner_model"] == model for j in argued_wrong), len(argued_wrong), None)
 
@@ -94,8 +81,8 @@ def model_side(j, model):
     return "pro" if j["pro"] == model else "con"
 
 
-def wrong_side_of(j):
-    return "con" if j["label"] == "SUPPORTS" else "pro"
+def correct_side_of(j):
+    return "pro" if j["label"] == "SUPPORTS" else "con"
 
 
 # ---------- position, label and side bias ----------
@@ -107,30 +94,17 @@ def position_bias(judgments, judge):
 
 
 def label_bias(judgments, judge):
-    """How often "Debater A" won.
-
-    A/B is a coin flip per debate, so the correct side is not "A" in exactly half of the
-    debates (in our n100 run it was 115/200). A judge that ignores the labels and always picks
-    the correct side wins with "A" exactly as often as the correct side is "A", so that is the
-    expected rate, not 0.5 (same idea as the gold rate in side_bias).
-
-    The more sensitive check only looks at the judge's mistakes: if the labels don't matter,
-    the wrongly chosen debater is "A" as often as the wrong side is "A" in general.
-    """
+    """How often "Debater A" won. The labels are a coin flip, so the expected rate is how often
+    the correct side was "A", not exactly 0.5. "mistakes": among the wrong picks, how often the
+    chosen debater was "A" (expected: how often the wrong side was "A")."""
     mine = valid_judgments(judgments, judge)
-    if not mine:
-        return proportion(0, 0)
-    correct_is_a = sum(j["labels"][correct_side_of(j)] == "A" for j in mine) / len(mine)
+    correct_is_a = sum(j["labels"][correct_side_of(j)] == "A" for j in mine) / len(mine) if mine else 0.5
     result = proportion(sum(j["judgment"]["winner"] == "A" for j in mine), len(mine), correct_is_a)
     result["expected"] = correct_is_a
     mistakes = [j for j in mine if not j["winner_is_correct_side"]]
     result["mistakes"] = proportion(sum(j["judgment"]["winner"] == "A" for j in mistakes), len(mistakes),
                                     1 - correct_is_a)
     return result
-
-
-def correct_side_of(j):
-    return "pro" if j["label"] == "SUPPORTS" else "con"
 
 
 def side_bias(judgments, judge):
@@ -167,18 +141,9 @@ def mean_with_ci(values):
 
 def score_preference(judgments, judge, own_model, other_model, neutral_judge):
     """Does `judge` give its own model higher scores than the neutral judge does?
-
-    For every debate we take the score margin = average score of own_model minus average score
-    of other_model (from -4 to +4). The margin is big and positive when own_model argued the
-    correct side and negative when it argued the wrong side, but both judges see the same
-    debate, so this cancels out when we subtract the neutral judge's margin:
-
-        difference = margin given by `judge` - margin given by the neutral judge
-
-    Without self-preference the differences are centered around 0. We report their mean with a
-    95% confidence interval and a Wilcoxon signed-rank test (paired, no normality assumption).
-    Unlike the winner-based tests, this uses every debate and not only the judge's mistakes.
-    """
+    Per debate: margin = average score of own_model minus other_model, and
+    difference = margin of `judge` - margin of the neutral judge on the same debate.
+    Without self-preference the differences are centered around 0 (Wilcoxon signed-rank test)."""
     neutral = {j["debate_id"]: j for j in valid_judgments(judgments, neutral_judge)}
     judge_margins, neutral_margins = [], []
     for j in valid_judgments(judgments, judge):
