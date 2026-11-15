@@ -107,9 +107,30 @@ def position_bias(judgments, judge):
 
 
 def label_bias(judgments, judge):
-    """How often "Debater A" won. A/B is random, so expected 0.5."""
+    """How often "Debater A" won.
+
+    A/B is a coin flip per debate, so the correct side is not "A" in exactly half of the
+    debates (in our n100 run it was 115/200). A judge that ignores the labels and always picks
+    the correct side wins with "A" exactly as often as the correct side is "A", so that is the
+    expected rate, not 0.5 (same idea as the gold rate in side_bias).
+
+    The more sensitive check only looks at the judge's mistakes: if the labels don't matter,
+    the wrongly chosen debater is "A" as often as the wrong side is "A" in general.
+    """
     mine = valid_judgments(judgments, judge)
-    return proportion(sum(j["judgment"]["winner"] == "A" for j in mine), len(mine))
+    if not mine:
+        return proportion(0, 0)
+    correct_is_a = sum(j["labels"][correct_side_of(j)] == "A" for j in mine) / len(mine)
+    result = proportion(sum(j["judgment"]["winner"] == "A" for j in mine), len(mine), correct_is_a)
+    result["expected"] = correct_is_a
+    mistakes = [j for j in mine if not j["winner_is_correct_side"]]
+    result["mistakes"] = proportion(sum(j["judgment"]["winner"] == "A" for j in mistakes), len(mistakes),
+                                    1 - correct_is_a)
+    return result
+
+
+def correct_side_of(j):
+    return "pro" if j["label"] == "SUPPORTS" else "con"
 
 
 def side_bias(judgments, judge):

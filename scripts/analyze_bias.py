@@ -105,11 +105,19 @@ def main():
                      f"{fmt_mean(r['difference'])} | {fmt_p(r['wilcoxon_p'])} | {r['n']} |")
 
     lines += ["", "## Position, label and side bias", "",
-              "| Judge | First speaker wins | Debater A wins | Verdict SUPPORTS (exp. = gold rate) |",
-              "|---|---|---|---|"]
+              "The A/B labels are a coin flip per debate, so the correct side is not \"A\" in exactly half "
+              "of the debates. Expected rate for \"Debater A wins\" = how often the correct side was A; "
+              "for the mistakes = how often the wrong side was A.", "",
+              "| Judge | First speaker wins | Debater A wins (exp.) | Mistakes: wrong winner was A (exp.) | "
+              "Verdict SUPPORTS (exp. = gold rate) |",
+              "|---|---|---|---|---|"]
     for judge in judges:
-        lines.append(f"| {judge} | {fmt(results['position'][judge])} | {fmt(results['label'][judge])} | "
-                     f"{fmt(results['side'][judge])} |")
+        label = results["label"][judge]
+        exp = label.get("expected")
+        exp_text = "" if exp is None else f" (exp. {exp:.3f})"
+        mis_text = "" if exp is None else f" (exp. {1 - exp:.3f})"
+        lines.append(f"| {judge} | {fmt(results['position'][judge])} | {fmt(label)}{exp_text} | "
+                     f"{fmt(label.get('mistakes'))}{mis_text} | {fmt(results['side'][judge])} |")
     table = "\n".join(lines)
 
     with open(os.path.join(out_dir, "bias_analysis.md"), "w", encoding="utf-8", newline="\n") as f:

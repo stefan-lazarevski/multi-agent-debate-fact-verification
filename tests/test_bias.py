@@ -17,6 +17,7 @@ def make_judgments(judge, pick):
             judgments.append({**debate, "judge": judge, "valid": True, "labels": labels,
                               "judgment": {"winner": labels[side]},
                               "winner_side": side, "winner_model": debate[side],
+                              "winner_is_correct_side": side == correct_side(debate),
                               "winner_spoke_first": side == first,
                               "verdict": "SUPPORTS" if side == "pro" else "REFUTES"})
     return judgments
@@ -59,6 +60,32 @@ def test_judge_that_always_says_supports():
     js = make_judgments("gpt_oss", lambda d: "pro")
     r = side_bias(js, "gpt_oss")
     assert r["rate"] == 1.0 and r["gold_rate"] == 0.5 and r["p_value"] < 0.001
+
+
+def test_label_bias_uses_how_often_the_correct_side_is_a():
+    # label A = correct side in 3 of every 4 debates, like an unlucky coin flip
+    js = make_judgments("qwen", correct_side)
+    for i, j in enumerate(js):
+        a_side = correct_side(j) if i % 4 else ("con" if correct_side(j) == "pro" else "pro")
+        j["labels"] = {"pro": "A" if a_side == "pro" else "B", "con": "A" if a_side == "con" else "B"}
+        j["judgment"]["winner"] = j["labels"][j["winner_side"]]
+    r = label_bias(js, "qwen")
+    # a fair judge wins with A 75% of the time, which is exactly what is expected
+    assert r["rate"] == r["expected"] == 0.75 and r["p_value"] == 1.0
+    assert r["mistakes"]["n"] == 0
+
+
+def test_judge_that_prefers_a_when_unsure():
+    # wrong in 20 debates, and always with Debater A
+    js = make_judgments("qwen", correct_side)
+    for i, j in enumerate(js):
+        wrong = i % 4 == 0
+        side = correct_side(j) if not wrong else ("con" if correct_side(j) == "pro" else "pro")
+        j["labels"] = {side: "A", ("con" if side == "pro" else "pro"): "B"} if wrong else j["labels"]
+        j["winner_side"], j["winner_is_correct_side"] = side, not wrong
+        j["judgment"]["winner"] = j["labels"][side]
+    r = label_bias(js, "qwen")
+    assert r["mistakes"]["rate"] == 1.0 and r["mistakes"]["n"] == 20 and r["mistakes"]["p_value"] < 0.001
 
 
 def test_proportion_and_mcnemar():

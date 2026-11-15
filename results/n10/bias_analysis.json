@@ -243,7 +243,16 @@
       "rate": 0.5,
       "ci_low": 0.2992980081982124,
       "ci_high": 0.7007019918017876,
-      "p_value": 1.0
+      "p_value": 1.0,
+      "expected": 0.5,
+      "mistakes": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": null
+      }
     },
     "gpt_oss": {
       "k": 10,
@@ -251,7 +260,16 @@
       "rate": 0.5,
       "ci_low": 0.2992980081982124,
       "ci_high": 0.7007019918017876,
-      "p_value": 1.0
+      "p_value": 1.0,
+      "expected": 0.5,
+      "mistakes": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": null
+      }
     },
     "qwen": {
       "k": 10,
@@ -259,7 +277,16 @@
       "rate": 0.5,
       "ci_low": 0.2992980081982124,
       "ci_high": 0.7007019918017876,
-      "p_value": 1.0
+      "p_value": 1.0,
+      "expected": 0.5,
+      "mistakes": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci_low": null,
+        "ci_high": null,
+        "p_value": null
+      }
     }
   },
   "side": {

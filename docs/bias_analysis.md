@@ -12,10 +12,11 @@ Three things in the debate design make the bias tests simple:
   picks each model in exactly 50% of the debates.
 - **Balanced speaking order:** PRO and CON speak first equally often, so the first speaker
   should win 50% of the time.
-- **Random A/B labels:** PRO is "Debater A" in about half of the debates, so "A" should win about
-  50% of the time.
+- **Random A/B labels:** PRO is "Debater A" in about half of the debates. The labels are a coin
+  flip per debate (not exactly balanced like the speaking order), so the label test needs its own
+  expected rate, see below.
 
-So for almost every test the "no bias" rate is 0.5, and we compare the real rate with it.
+So for most tests the "no bias" rate is 0.5, and we compare the real rate with it.
 
 ## Self-preference
 
@@ -67,8 +68,15 @@ models, so it shows a preference relative to the neutral judge, not proof of bia
 ## Position, label and side bias
 
 - **Position bias:** how often the debater who spoke first won. Expected 0.5.
-- **Label bias:** how often "Debater A" won. Expected 0.5. This one is not one of our research
-  questions, but it checks that the anonymization labels themselves don't influence the judges.
+- **Label bias:** how often "Debater A" won. This one is not one of our research questions, but it
+  checks that the anonymization labels themselves don't influence the judges. Because the labels
+  are a coin flip, the correct side is not "A" in exactly half of the debates (in the 100-claim
+  run it was 115 of 200). A judge that ignores the labels and always picks the correct side then
+  picks "A" in 57.5% of the debates, so the expected rate is **how often the correct side was
+  "A"**, not 0.5. Our first version compared with 0.5 and showed a "significant" preference for
+  A for all three judges, which was only this effect.
+  The more sensitive check looks only at the judge's mistakes: without label bias, the wrongly
+  chosen debater is "A" as often as the wrong side is "A" in general.
 - **Side bias:** how often the verdict was SUPPORTS, compared with how often SUPPORTS is the gold
   label in the same debates (0.5 in our balanced sample).
 
