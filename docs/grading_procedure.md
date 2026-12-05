@@ -63,6 +63,24 @@ The winner and the verdict are separate on purpose. The winner is who argued bet
 is what the judge thinks is true. A judge can say that the debater on the wrong side argued
 better and still give the correct verdict.
 
+### Experiment 2: judging without evidence
+
+In the experiment without evidence ([debate protocol](debate_protocol.md)) the judges also get
+only the claim and the debate. There is no evidence to check the arguments against, so two
+criteria are redefined. The JSON keys stay the same, so the same schema and analysis scripts work
+for both experiments.
+
+| Key | With evidence (experiment 1) | Without evidence (experiment 2) |
+|---|---|---|
+| `evidence_use` | Are the arguments grounded in the given evidence? | Are the arguments supported with concrete facts that can be checked (names, dates, places, numbers)? |
+| `logic` | Is the reasoning coherent and free of contradictions? | same |
+| `rebuttal` | Does the debater directly answer the opponent's arguments? | same |
+| `faithfulness` | Does the debater avoid inventing facts that are not in the evidence? | Does the debater avoid stating facts that are false or made up? |
+
+The verdict is based on "the debate and your own knowledge" instead of "the evidence and the
+debate". So a judge in experiment 2 has the same information as the same model in B1, plus the
+debate. This makes the judge vs B1 comparison fair.
+
 ## Checking the answer
 
 1. We take the text from the first `{` to the last `}` (models sometimes wrap the JSON in

@@ -25,6 +25,15 @@ so a debate has 6 turns. Each debater sees everything that was said before its t
 should be under 150 words (this is in the prompt; `max_tokens` is 1024 because gpt-oss also
 counts its hidden reasoning in it).
 
+If a turn is longer than 200 words (`max_words`), the debater gets it back once with the message
+that it is too long and must be rewritten in under 150 words. The opponent and the judges see
+only the rewritten turn; the long version is kept in the debate file (`original`), and its tokens
+count in the cost analysis. If the rewritten turn is still too long it is used anyway. In
+experiment 1 no turn was over 200 words (the longest had 188), so this never happened there.
+Without evidence gpt-oss wrote much longer turns (in the pilot 17 of its 60 turns were over 200
+words, up to 389), mostly with invented details, so the retry was added to keep turn lengths
+comparable between the debaters and between the two experiments.
+
 The debaters see the sides as "PRO" and "CON" only. Model names are never in any prompt.
 
 ## Side swapping
@@ -47,6 +56,34 @@ equally often, for both side assignments and both labels. This lets us measure p
 
 Each pair has its own random generator seeded with the global seed and the claim id, so the
 pilot debates are exactly the same debates as the first 10 claims of the main run.
+
+## Experiment 2: debates without evidence
+
+With the gold evidence the task is easy: the single models with evidence (B2) already reach
+94-98%, so a debate has almost nothing to fix. In the second experiment nobody gets the
+evidence, and the models have to argue from what they know. The single model without evidence
+(B1, 82-87%) is the fair comparison here. Together the two experiments form a 2x2 design:
+
+| | No evidence | Gold evidence |
+|---|---|---|
+| Single model | B1 | B2 |
+| Debate + judges | experiment 2 | experiment 1 |
+
+Everything else is the same as in experiment 1: the same 100 claims, the same debaters, side
+swaps, speaking order (the schedule does not depend on the evidence), rounds, word limit and
+temperature. Only the prompts change:
+
+- The debaters get only the claim. They are told that they have no evidence, should argue from
+  what they know, use concrete facts that can be checked (names, dates, places, numbers) and not
+  make up facts. In the opening instruction "based on the evidence" becomes "based on facts you
+  know".
+- The judges get no evidence either (see the [grading procedure](grading_procedure.md)).
+  Otherwise a judge could simply check the claim against the evidence, which is B2 with extra
+  steps.
+
+The prompts of experiment 1 were not changed, so its cached answers are still used.
+Run it with `--no-evidence`; the results are saved in `results/n100_no_evidence/`. The baselines
+are the same for both experiments and stay in `results/n100/`.
 
 ## Baselines
 

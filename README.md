@@ -42,6 +42,9 @@ Anonymized transcript ("Debater A" / "Debater B")
 Three judges (Google, OpenAI, Alibaba) --> scores, winner, verdict --> majority vote
 ```
 
+A second experiment runs the same debates **without evidence**: debaters and judges get only the
+claim and argue from what they know. This is compared with the single models without evidence.
+
 | Role | Model | Provider |
 |---|---|---|
 | Debater + judge (Google family) | `gemini-3.5-flash-lite` | Google AI Studio |
@@ -96,8 +99,17 @@ python -m scripts.analyze_bias --n 100
 python -m scripts.run_baselines --n 100
 ```
 
+The experiment without evidence uses the same scripts with `--no-evidence` (results in
+`results/n100_no_evidence/`):
+
+```bash
+python -m scripts.run_debates --n 100 --no-evidence
+python -m scripts.run_judges --n 100 --no-evidence
+python -m scripts.evaluate_judges --n 100 --no-evidence
+```
+
 Further analyses of the finished run (no API calls; the transcript analysis runs two small
-local models):
+local models; all of them also take `--no-evidence`):
 
 ```bash
 python -m scripts.analyze_errors --n 100
@@ -130,7 +142,7 @@ from `.env`.
 | `src/analysis/` | Linguistic analysis of the debate transcripts (hedging, faithfulness, stance, similarity). |
 | `scripts/` | Runnable scripts (data, model check, debates, judges, baselines, evaluation). |
 | `data/processed/` | The 200-claim sample with cleaned evidence and its statistics. |
-| `results/` | Debates, judgments, baseline predictions and metrics, per sample size (`n10`, `n100`). |
+| `results/` | Debates, judgments, baseline predictions and metrics, per sample size (`n10`, `n100`), and `n100_no_evidence` for the experiment without evidence. |
 | `tests/` | Unit tests. |
 | `docs/` | Documentation. |
 
@@ -141,7 +153,7 @@ from `.env`.
 - [Data preparation](docs/data_preparation.md): how the claim sample is chosen, how the
   evidence is extracted, and how the FEVER text is cleaned.
 - [Debate protocol and baselines](docs/debate_protocol.md): rounds, side swapping, speaking
-  order and the three baselines.
+  order, the experiment without evidence and the three baselines.
 - [Grading procedure](docs/grading_procedure.md): the steps every judge follows, the scoring
   criteria, the JSON check and how the judges are evaluated.
 - [Judge bias analysis](docs/bias_analysis.md): self-preference, position, label and side bias
