@@ -13,6 +13,11 @@ def load_config(path=None):
         return yaml.safe_load(f)
 
 
+def results_dir(n, no_evidence=False):
+    """results/n100 for the main experiment, results/n100_no_evidence for experiment 2."""
+    return project_path(f"results/n{n}_no_evidence" if no_evidence else f"results/n{n}")
+
+
 def project_path(path):
     # paths in config.yaml are relative to the project folder
     if os.path.isabs(path):

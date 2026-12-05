@@ -45,9 +45,11 @@ def parse_judgment(text):
 
 
 def judge_debate(client, example, debate, judge, settings, seed):
-    """One judge reads one debate and returns its judgment plus what we need for the analysis."""
+    """One judge reads one debate and returns its judgment plus what we need for the analysis.
+    The judge gets the evidence only if the debaters had it (the old debates don't have the field)."""
     labels = assign_labels(debate["debate_id"], seed)
-    messages = judge_messages(example, debate, labels)
+    with_evidence = debate.get("with_evidence", True)
+    messages = judge_messages(example, debate, labels, with_evidence)
     attempts = []
 
     for attempt in range(settings["format_retries"] + 1):
@@ -77,6 +79,7 @@ def judge_debate(client, example, debate, judge, settings, seed):
         "pro": debate["pro"],
         "con": debate["con"],
         "first": debate["first"],
+        "with_evidence": with_evidence,
         "labels": labels,
         "valid": judgment is not None,
         "judgment": judgment,

@@ -16,7 +16,7 @@ from collections import defaultdict
 from scipy.stats import spearmanr, wilcoxon
 
 from src.analysis import linguistic as ling
-from src.config import load_config, project_path
+from src.config import load_config, project_path, results_dir
 from src.data.fever import load_jsonl
 from src.evaluation.bias import mean_with_ci
 
@@ -127,11 +127,12 @@ def round_group(r):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--n", type=int, default=10, help="number of claims")
+    parser.add_argument("--no-evidence", action="store_true", help="experiment 2: debates without evidence")
     parser.add_argument("--recompute", action="store_true", help="run the local models again")
     args = parser.parse_args()
 
     config = load_config()
-    out_dir = project_path(f"results/n{args.n}")
+    out_dir = results_dir(args.n, args.no_evidence)
     debates = load_jsonl(os.path.join(out_dir, "debates.jsonl"))
     judgments = load_jsonl(os.path.join(out_dir, "judgments.jsonl"))
     examples = {ex["id"]: ex for ex in load_jsonl(project_path("data/processed/fever_dev_sample.jsonl"))}
@@ -146,7 +147,7 @@ def main():
                 f.write(json.dumps(r) + "\n")
 
     results = {}
-    lines = [f"# Linguistic analysis of the debates on the first {args.n} claims", "",
+    lines = [f"# Linguistic analysis of the debates on the first {args.n} claims{' without evidence' if args.no_evidence else ''}", "",
              f"{len(rows)} turns, means per turn. hedges and boosters per 100 words; stance_for_side is "
              "positive when the turn argues for its own side (-1 to +1).", ""]
 

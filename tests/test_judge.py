@@ -92,3 +92,18 @@ def test_fleiss_kappa():
 def test_majority_vote():
     assert majority_vote(["SUPPORTS", "REFUTES", "SUPPORTS"]) == "SUPPORTS"
     assert majority_vote(["SUPPORTS", None, "REFUTES"]) is None
+
+
+def test_judge_without_evidence():
+    # the judge gets no evidence when the debaters had none, and the criteria are redefined
+    debate = {**DEBATE, "with_evidence": False}
+    client = FakeClient([json.dumps(GOOD)])
+    record = judge_debate(client, EXAMPLE, debate, "qwen", SETTINGS, seed=42)
+    system, user = client.messages[0]
+    assert "The sky is blue." not in user["content"] and "Evidence:" not in user["content"]
+    assert "does not state facts that are false or made up" in system["content"]
+    assert record["valid"] and record["with_evidence"] is False
+    # the old debates don't have the field, they were run with evidence
+    client = FakeClient([json.dumps(GOOD)])
+    assert judge_debate(client, EXAMPLE, DEBATE, "qwen", SETTINGS, seed=42)["with_evidence"] is True
+    assert "The sky is blue." in client.messages[0][1]["content"]

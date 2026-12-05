@@ -3,6 +3,7 @@
 python -m scripts.run_judges --n 10
 python -m scripts.run_judges --n 100
 python -m scripts.run_judges --n 100 --judges gemini qwen   (only some judges)
+python -m scripts.run_judges --n 100 --no-evidence   (experiment 2, the judges get no evidence either)
 
 Needs results/n{N}/debates.jsonl from run_debates.py. Like the other scripts it uses the
 cache, so it can be stopped and started again. Results go to results/n{N}/judgments.jsonl.
@@ -15,7 +16,7 @@ import os
 from collections import Counter
 
 from src.agents.judge import judge_debate
-from src.config import load_config, project_path
+from src.config import load_config, project_path, results_dir
 from src.data.fever import load_jsonl
 from src.llm import LLMClient, QuotaExhausted
 
@@ -23,6 +24,7 @@ from src.llm import LLMClient, QuotaExhausted
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--n", type=int, default=10, help="number of claims")
+    parser.add_argument("--no-evidence", action="store_true", help="experiment 2: debates without evidence")
     parser.add_argument("--judges", nargs="+", help="run only these judges (default: all from config.yaml)")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
@@ -31,7 +33,7 @@ def main():
 
     config = load_config()
     client = LLMClient(config)
-    out_dir = project_path(f"results/n{args.n}")
+    out_dir = results_dir(args.n, args.no_evidence)
     examples = {ex["id"]: ex for ex in load_jsonl(project_path("data/processed/fever_dev_sample.jsonl"))}
     debates = load_jsonl(os.path.join(out_dir, "debates.jsonl"))
     expected = 2 * args.n

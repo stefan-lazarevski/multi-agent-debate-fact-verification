@@ -2,6 +2,7 @@
 
 python -m scripts.run_debates --n 10     (pilot)
 python -m scripts.run_debates --n 100    (main run)
+python -m scripts.run_debates --n 100 --no-evidence    (experiment 2, results/n100_no_evidence)
 
 Every claim is debated twice (the debaters swap sides). All API answers are cached,
 so if the script stops because of the daily limit, just run it again later and it
@@ -14,7 +15,7 @@ import logging
 import os
 from collections import defaultdict
 
-from src.config import load_config, project_path
+from src.config import load_config, project_path, results_dir
 from src.data.fever import load_jsonl
 from src.debate.debate import run_debate
 from src.debate.schedule import make_schedule
@@ -24,6 +25,7 @@ from src.llm import LLMClient, QuotaExhausted
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--n", type=int, default=10, help="number of claims")
+    parser.add_argument("--no-evidence", action="store_true", help="experiment 2: debates without evidence")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
     for name in ("httpx", "httpx2"):  # hide the log line for every single HTTP request
@@ -35,13 +37,14 @@ def main():
     examples = {ex["id"]: ex for ex in sample}
     schedule = make_schedule(sample, config["roles"]["debaters"], config["seed"])
 
-    out_dir = project_path(f"results/n{args.n}")
+    out_dir = results_dir(args.n, args.no_evidence)
     os.makedirs(out_dir, exist_ok=True)
 
     debates = []
     try:
         for i, debate in enumerate(schedule, start=1):
-            result = run_debate(client, examples[debate["claim_id"]], debate, config["debate"])
+            result = run_debate(client, examples[debate["claim_id"]], debate, config["debate"],
+                                with_evidence=not args.no_evidence)
             debates.append(result)
             new_calls = sum(not t["cached"] for t in result["turns"])
             print(f"[{i}/{len(schedule)}] {debate['debate_id']} done ({new_calls} new API calls)", flush=True)

@@ -46,6 +46,7 @@ roles:
 debate:
   rounds: [opening, rebuttal, closing]
   word_limit: 150
+  max_words: 200      # a longer turn is sent back once to be shortened (no turn of experiment 1 was over 200)
   temperature: 0.7
   max_tokens: 1024    # gpt-oss counts its reasoning in this too, so it can't be too small
 

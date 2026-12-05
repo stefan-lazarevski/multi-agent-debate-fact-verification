@@ -1,6 +1,7 @@
 from collections import Counter
 
 from src.agents.prompts import debater_messages, parse_verdict
+from src.debate.debate import run_debate
 from src.debate.schedule import make_schedule
 from src.evaluation.metrics import evaluate
 
@@ -40,6 +41,14 @@ def test_debater_prompt():
     assert "[1] (Page) Some evidence." in user["content"]
 
 
+def test_debater_prompt_without_evidence():
+    example = make_sample(1)[0]
+    system, user = debater_messages(example, "pro", "opening", [], 150, with_evidence=False)
+    assert "SUPPORTED" in system["content"] and "no evidence" in system["content"]
+    assert "Some evidence." not in user["content"] and "Evidence:" not in user["content"]
+    assert "Claim: claim 0" in user["content"]
+
+
 def test_parse_verdict():
     assert parse_verdict("SUPPORTS") == "SUPPORTS"
     assert parse_verdict("**Refutes**.") == "REFUTES"
@@ -55,3 +64,28 @@ def test_metrics_count_invalid_as_wrong():
     assert m["accuracy"] == 0.5
     assert m["invalid"] == 1
     assert m["confusion_matrix"] == [[1, 0, 1], [1, 1, 0]]
+
+
+class FakeClient:
+    def __init__(self, answers):
+        self.answers = answers
+        self.messages = []
+
+    def chat(self, model, messages, **kwargs):
+        self.messages.append(messages)
+        return {"text": self.answers.pop(0), "usage": {"total_tokens": 10}, "finish_reason": "stop",
+                "latency": 0.1, "cached": False}
+
+
+def test_long_turn_is_shortened_once():
+    settings = {"rounds": ["opening"], "word_limit": 5, "max_words": 8, "temperature": 0.7, "max_tokens": 100}
+    debate = {"debate_id": "100_gemini_pro", "claim_id": 100, "pro": "gemini", "con": "gpt_oss", "first": "pro"}
+    long_text = "word " * 12
+    client = FakeClient([long_text, "short now", "also short"])
+    result = run_debate(client, make_sample(1)[0], debate, settings)
+    pro, con = result["turns"]
+    assert pro["text"] == "short now" and pro["original"]["words"] == 12
+    assert "12 words" in client.messages[1][-1]["content"]
+    assert con["original"] is None
+    # the opponent sees only the shortened turn
+    assert "short now" in client.messages[2][1]["content"] and "word word" not in client.messages[2][1]["content"]

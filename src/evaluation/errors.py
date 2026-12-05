@@ -49,15 +49,15 @@ def error_summary(items):
     return summary
 
 
-def debate_vs_single(items, judgments, model):
-    """Each debate judged by `model` paired with the B2 answer of the same model on the same claim.
-    Counts the debates where only one of the two was right, by the kind of error of the other."""
-    b2 = {i["claim_id"]: i for i in items if i["system"] == f"B2_{model}"}
+def debate_vs_single(items, judgments, model, single="B2"):
+    """Each debate judged by `model` paired with the single-model answer (B1 or B2) of the same model
+    on the same claim. Counts the debates where only one of the two was right, by the kind of error of the other."""
+    single_answers = {i["claim_id"]: i for i in items if i["system"] == f"{single}_{model}"}
     counts = Counter()
     for j in judgments:
-        if j["judge"] != model or j["claim_id"] not in b2:
+        if j["judge"] != model or j["claim_id"] not in single_answers:
             continue
-        single = b2[j["claim_id"]]
+        single = single_answers[j["claim_id"]]
         judge_ok = j.get("verdict") == j["label"]
         single_ok = single["predicted"] == single["gold"]
         if judge_ok and not single_ok:
@@ -80,11 +80,12 @@ def wrong_verdicts_by_wrong_side_model(judgments):
     return {judge: dict(c) for judge, c in counts.items()}
 
 
-def hard_claims(items):
-    """Claims where a system that saw the evidence was wrong (so not B1), with those systems."""
+def hard_claims(items, skip=("B1_",)):
+    """Claims where a system was wrong, with those systems. Systems that start with `skip` are left out
+    (B1 for the main experiment, B2 and B3 for the experiment without evidence)."""
     wrong = defaultdict(list)
     for item in items:
-        if item["system"].startswith("B1_") or item["predicted"] == item["gold"]:
+        if item["system"].startswith(skip) or item["predicted"] == item["gold"]:
             continue
         name = item["system"]
         if item["debate_id"]:

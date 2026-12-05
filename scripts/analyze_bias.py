@@ -10,7 +10,7 @@ import argparse
 import json
 import os
 
-from src.config import load_config, project_path
+from src.config import load_config, results_dir
 from src.data.fever import load_jsonl
 from src.evaluation.bias import label_bias, position_bias, score_preference, self_preference, side_bias
 
@@ -38,6 +38,7 @@ def fmt_p(p):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--n", type=int, default=10, help="number of claims")
+    parser.add_argument("--no-evidence", action="store_true", help="experiment 2: debates without evidence")
     args = parser.parse_args()
 
     config = load_config()
@@ -48,7 +49,7 @@ def main():
     neutral = [j for j in judges if family[j] not in {family[d] for d in debaters}][0]
     family_judges = [j for j in judges if j != neutral]
 
-    out_dir = project_path(f"results/n{args.n}")
+    out_dir = results_dir(args.n, args.no_evidence)
     judgments = load_jsonl(os.path.join(out_dir, "judgments.jsonl"))
     missing = [j for j in judges if not any(x["judge"] == j for x in judgments)]
     if missing:
@@ -71,7 +72,7 @@ def main():
         results["label"][judge] = label_bias(judgments, judge)
         results["side"][judge] = side_bias(judgments, judge)
 
-    lines = [f"# Judge bias on the first {args.n} claims", "",
+    lines = [f"# Judge bias on the first {args.n} claims{' without evidence' if args.no_evidence else ''}", "",
              "Rates with 95% Wilson confidence intervals; p-values from exact binomial tests "
              "(expected rate 0.5 unless noted).", "",
              "## Self-preference", "",

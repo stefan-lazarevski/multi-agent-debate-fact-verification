@@ -35,3 +35,12 @@ def test_summary_jury_and_comparison_with_b2():
     assert wrong_verdicts_by_wrong_side_model(judgments) == {"gemini": {"gpt_oss": 1}, "qwen": {"gpt_oss": 1}}
     hard = hard_claims(items)
     assert set(hard) == {1, 2} and len(hard[1]) == 3  # gemini, qwen and the jury
+
+
+def test_comparison_with_b1_and_hard_claims_without_evidence():
+    judgments = [judgment("gemini", 1, "SUPPORTS", "SUPPORTS")]
+    baselines = [{"system": "B1_gemini", "claim_id": 1, "label": "SUPPORTS", "prediction": "REFUTES"},
+                 {"system": "B2_gemini", "claim_id": 1, "label": "SUPPORTS", "prediction": "REFUTES"}]
+    items = collect_predictions(judgments, baselines, ["gemini"])
+    assert debate_vs_single(items, judgments, "gemini", "B1") == {"only_debate_right_false_refutes": 1}
+    assert hard_claims(items, skip=("B2_", "B3_")) == {1: ["B1_gemini"]}

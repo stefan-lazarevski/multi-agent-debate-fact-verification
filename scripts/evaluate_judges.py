@@ -17,7 +17,7 @@ import json
 import os
 from collections import defaultdict
 
-from src.config import load_config, project_path
+from src.config import load_config, results_dir
 from src.data.fever import load_jsonl
 from src.evaluation.agreement import fleiss_kappa, majority_vote, pairwise_cohen
 from src.evaluation.metrics import evaluate
@@ -31,10 +31,11 @@ def rate(values):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--n", type=int, default=10, help="number of claims")
+    parser.add_argument("--no-evidence", action="store_true", help="experiment 2: debates without evidence")
     args = parser.parse_args()
 
     judges = load_config()["roles"]["judges"]
-    out_dir = project_path(f"results/n{args.n}")
+    out_dir = results_dir(args.n, args.no_evidence)
     judgments = load_jsonl(os.path.join(out_dir, "judgments.jsonl"))
 
     by_debate = defaultdict(dict)
@@ -71,7 +72,7 @@ def main():
     }
 
     lines = [
-        f"# Judges on the first {args.n} claims ({len(debates)} debates)",
+        f"# Judges on the first {args.n} claims{' without evidence' if args.no_evidence else ''} ({len(debates)} debates)",
         "",
         "| Judge | Accuracy | Macro F1 | Failed JSON | Winner argued correct side | Verdict = winner's side |",
         "|---|---|---|---|---|---|",

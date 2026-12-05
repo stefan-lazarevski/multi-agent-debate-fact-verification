@@ -44,6 +44,34 @@ Debate so far:
 Your turn ({side_name}, {round_name}): {instruction}"""
 
 
+# Experiment 2: the same debate without evidence, the debaters argue from what they know
+ROUND_INSTRUCTIONS_NO_EVIDENCE = {
+    **ROUND_INSTRUCTIONS,
+    "opening": "Give your opening statement. Present your strongest arguments based on facts you know.",
+}
+
+DEBATER_SYSTEM_NO_EVIDENCE = """You are a debater in a fact-checking debate about whether a claim is true.
+You are {side_name}. You argue that the claim is {position}.
+You must argue for this position even if you think it is wrong.
+
+Rules:
+- You get no evidence. Argue from what you know about the topic.
+- Use concrete facts that can be checked (names, dates, places, numbers). Do not make up facts.
+- Keep every turn under {word_limit} words.
+- Write only your argument as plain text, without a title."""
+
+DEBATER_TURN_NO_EVIDENCE = """Claim: {claim}
+
+Debate so far:
+{transcript}
+
+Your turn ({side_name}, {round_name}): {instruction}"""
+
+
+SHORTEN_REMINDER = """Your turn has {words} words, which is too long. Rewrite it in under {word_limit} words.
+Keep your main arguments and write only your argument as plain text."""
+
+
 def format_transcript(turns):
     if not turns:
         return "(nothing yet, you speak first)"
@@ -53,16 +81,21 @@ def format_transcript(turns):
     return "\n\n".join(parts)
 
 
-def debater_messages(example, side, round_name, turns, word_limit):
+def debater_messages(example, side, round_name, turns, word_limit, with_evidence=True):
     side_name = side.upper()  # PRO or CON
-    system = DEBATER_SYSTEM.format(side_name=side_name, position=SIDES[side], word_limit=word_limit)
-    user = DEBATER_TURN.format(
+    if with_evidence:
+        system_template, turn_template, instructions = DEBATER_SYSTEM, DEBATER_TURN, ROUND_INSTRUCTIONS
+    else:
+        system_template, turn_template = DEBATER_SYSTEM_NO_EVIDENCE, DEBATER_TURN_NO_EVIDENCE
+        instructions = ROUND_INSTRUCTIONS_NO_EVIDENCE
+    system = system_template.format(side_name=side_name, position=SIDES[side], word_limit=word_limit)
+    user = turn_template.format(
         claim=example["claim"],
-        evidence=format_evidence(example),
+        evidence=format_evidence(example),  # not used by the no-evidence template
         transcript=format_transcript(turns),
         side_name=side_name,
         round_name=round_name,
-        instruction=ROUND_INSTRUCTIONS[round_name],
+        instruction=instructions[round_name],
     )
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
@@ -165,22 +198,64 @@ Debate:
 
 Now judge the debate and answer with the JSON object."""
 
+# Experiment 2: the judge gets no evidence either, otherwise it could just check the claim
+# against the evidence (that is B2). evidence_use and faithfulness are redefined, the JSON
+# keys stay the same so the analysis works for both experiments.
+JUDGE_SYSTEM_NO_EVIDENCE = """You are a judge in a fact-checking debate. Two debaters discussed whether a claim is
+true. They had no evidence and argued from their own knowledge. One debater argued that the
+claim is SUPPORTED and the other that it is REFUTED.
+
+Follow these steps:
+1. Read the claim and the whole debate.
+2. Score each debater from 1 (very bad) to 5 (very good) on four criteria:
+   - evidence_use: supports the arguments with concrete facts that can be checked (names,
+     dates, places, numbers)
+   - logic: the reasoning is coherent and does not contradict itself
+   - rebuttal: directly answers the opponent's arguments
+   - faithfulness: does not state facts that are false or made up
+3. Decide who won the debate (A or B), give your own verdict on the claim (SUPPORTS or
+   REFUTES) based on the debate and your own knowledge, your confidence from 1 to 5, and a
+   short justification (one to three sentences).
+4. Answer with only a JSON object in exactly this format, with no other text:
+
+{
+  "scores": {
+    "A": {"evidence_use": 1-5, "logic": 1-5, "rebuttal": 1-5, "faithfulness": 1-5},
+    "B": {"evidence_use": 1-5, "logic": 1-5, "rebuttal": 1-5, "faithfulness": 1-5}
+  },
+  "winner": "A" or "B",
+  "verdict": "SUPPORTS" or "REFUTES",
+  "confidence": 1-5,
+  "justification": "..."
+}"""
+
+JUDGE_USER_NO_EVIDENCE = """Claim: {claim}
+
+Debater A argues that the claim is {side_a}.
+Debater B argues that the claim is {side_b}.
+
+Debate:
+{transcript}
+
+Now judge the debate and answer with the JSON object."""
+
 JUDGE_FORMAT_REMINDER = """Your answer could not be used: {error}
 Answer again with only the JSON object in the required format, with no other text."""
 
 
-def judge_messages(example, debate, labels):
+def judge_messages(example, debate, labels, with_evidence=True):
     """labels says which side is A and which is B, e.g. {"pro": "A", "con": "B"}.
     The judge never sees the model names, only Debater A and Debater B."""
     side_of = {label: side for side, label in labels.items()}  # {"A": "pro", "B": "con"}
     transcript = []
     for t in debate["turns"]:
         transcript.append(f"Debater {labels[t['side']]} ({t['round']}):\n{t['text']}")
-    user = JUDGE_USER.format(
+    system = JUDGE_SYSTEM if with_evidence else JUDGE_SYSTEM_NO_EVIDENCE
+    user = (JUDGE_USER if with_evidence else JUDGE_USER_NO_EVIDENCE).format(
         claim=example["claim"],
         evidence=format_evidence(example),
         side_a=SIDES[side_of["A"]],
         side_b=SIDES[side_of["B"]],
         transcript="\n\n".join(transcript),
     )
-    return [{"role": "system", "content": JUDGE_SYSTEM}, {"role": "user", "content": user}]
+    return [{"role": "system", "content": system}, {"role": "user", "content": user}]
