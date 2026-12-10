@@ -43,7 +43,7 @@ Three judges (Google, OpenAI, Alibaba) --> scores, winner, verdict --> majority 
 ```
 
 A second experiment runs the same debates **without evidence**: debaters and judges get only the
-claim and argue from what they know. This is compared with the single models without evidence.
+claim.
 
 | Role | Model | Provider |
 |---|---|---|
@@ -51,13 +51,8 @@ claim and argue from what they know. This is compared with the single models wit
 | Debater + judge (OpenAI family) | `openai/gpt-oss-120b` | Groq |
 | Neutral judge (Alibaba family) | `qwen/qwen3.8-27b` | Groq |
 
-The neutral judge was planned to be `llama-3.3-70b-versatile` (Meta), but Groq removed it and
-no free Llama model was available, so we use Qwen instead.
-
-All providers have an OpenAI compatible API, so one client is used for all of them. Every
-request and response is saved in a cache file, so a run that stops (for example because of
-the daily free limit) can be started again without repeating any request. The client also
-waits between requests to stay under the per-minute limits and retries on `429` errors.
+One OpenAI-compatible client is used for all providers, with a response cache, rate limiting
+and retries on `429` errors.
 
 ---
 
@@ -81,8 +76,8 @@ Check that all models in `config.yaml` respond:
 python -m scripts.check_models
 ```
 
-The processed claim sample is already in `data/processed/`. To build it again from the raw
-FEVER files (the Wikipedia dump is about 1.7 GB):
+Build the claim sample from the raw FEVER files (the processed sample is already in
+`data/processed/`):
 
 ```bash
 python -m scripts.download_fever
@@ -99,8 +94,7 @@ python -m scripts.analyze_bias --n 100
 python -m scripts.run_baselines --n 100
 ```
 
-The experiment without evidence uses the same scripts with `--no-evidence` (results in
-`results/n100_no_evidence/`):
+Experiment without evidence:
 
 ```bash
 python -m scripts.run_debates --n 100 --no-evidence
@@ -108,8 +102,7 @@ python -m scripts.run_judges --n 100 --no-evidence
 python -m scripts.evaluate_judges --n 100 --no-evidence
 ```
 
-Further analyses of the finished run (no API calls; the transcript analysis runs two small
-local models; all of them also take `--no-evidence`):
+Further analyses (all scripts also take `--no-evidence`):
 
 ```bash
 python -m scripts.analyze_errors --n 100
@@ -123,8 +116,24 @@ Run the tests:
 python -m pytest
 ```
 
-Models, limits, the sample size and the random seed are set in `config.yaml`. API keys come
-from `.env`.
+Settings are in `config.yaml`, API keys in `.env`.
+
+---
+
+## Results
+
+Accuracy on the first 100 claims (200 debates per experiment, every debate graded by all three
+judges). Full tables are in `results/n100/` and `results/n100_no_evidence/`.
+
+| System | Gemini | gpt-oss | Qwen | Jury (majority of 3) |
+|---|---|---|---|---|
+| Single model, claim only (B1) | 0.870 | 0.860 | 0.820 | - |
+| Debate + judge, no evidence (experiment 2) | 0.885 | 0.815 | 0.835 | 0.875 |
+| Single model, claim + gold evidence (B2) | 0.960 | 0.980 | 0.940 | - |
+| Debate + judge, gold evidence (experiment 1) | 0.965 | 0.940 | 0.955 | 0.955 |
+
+The findings on judge bias, agreement, the language of the debates and cost are in
+[docs/results.md](docs/results.md).
 
 ---
 
@@ -142,7 +151,7 @@ from `.env`.
 | `src/analysis/` | Linguistic analysis of the debate transcripts (hedging, faithfulness, stance, similarity). |
 | `scripts/` | Runnable scripts (data, model check, debates, judges, baselines, evaluation). |
 | `data/processed/` | The 200-claim sample with cleaned evidence and its statistics. |
-| `results/` | Debates, judgments, baseline predictions and metrics, per sample size (`n10`, `n100`), and `n100_no_evidence` for the experiment without evidence. |
+| `results/` | Debates, judgments, baseline predictions and metrics per run (`n10`, `n100`, `n100_no_evidence`). |
 | `tests/` | Unit tests. |
 | `docs/` | Documentation. |
 
@@ -150,6 +159,8 @@ from `.env`.
 
 ## Documentation
 
+- [Results](docs/results.md): accuracy, judge bias, agreement, language of the debates and cost
+  for both experiments.
 - [Data preparation](docs/data_preparation.md): how the claim sample is chosen, how the
   evidence is extracted, and how the FEVER text is cleaned.
 - [Debate protocol and baselines](docs/debate_protocol.md): rounds, side swapping, speaking

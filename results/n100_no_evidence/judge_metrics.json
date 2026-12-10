@@ -1,0 +1,148 @@
+{
+  "judges": {
+    "gemini": {
+      "n": 200,
+      "invalid": 0,
+      "accuracy": 0.885,
+      "macro_f1": 0.8847666524712543,
+      "precision": {
+        "SUPPORTS": 0.9230769230769231,
+        "REFUTES": 0.8532110091743119
+      },
+      "recall": {
+        "SUPPORTS": 0.84,
+        "REFUTES": 0.93
+      },
+      "f1": {
+        "SUPPORTS": 0.8795811518324608,
+        "REFUTES": 0.8899521531100478
+      },
+      "confusion_matrix": [
+        [
+          84,
+          16,
+          0
+        ],
+        [
+          7,
+          93,
+          0
+        ]
+      ],
+      "failed_json": 0,
+      "winner_is_correct_side": 0.83,
+      "verdict_matches_winner": 0.945
+    },
+    "gpt_oss": {
+      "n": 200,
+      "invalid": 0,
+      "accuracy": 0.815,
+      "macro_f1": 0.8120634920634922,
+      "precision": {
+        "SUPPORTS": 0.92,
+        "REFUTES": 0.752
+      },
+      "recall": {
+        "SUPPORTS": 0.69,
+        "REFUTES": 0.94
+      },
+      "f1": {
+        "SUPPORTS": 0.7885714285714286,
+        "REFUTES": 0.8355555555555556
+      },
+      "confusion_matrix": [
+        [
+          69,
+          31,
+          0
+        ],
+        [
+          6,
+          94,
+          0
+        ]
+      ],
+      "failed_json": 0,
+      "winner_is_correct_side": 0.755,
+      "verdict_matches_winner": 0.94
+    },
+    "qwen": {
+      "n": 200,
+      "invalid": 0,
+      "accuracy": 0.835,
+      "macro_f1": 0.8337991992143234,
+      "precision": {
+        "SUPPORTS": 0.9036144578313253,
+        "REFUTES": 0.7863247863247863
+      },
+      "recall": {
+        "SUPPORTS": 0.75,
+        "REFUTES": 0.92
+      },
+      "f1": {
+        "SUPPORTS": 0.819672131147541,
+        "REFUTES": 0.847926267281106
+      },
+      "confusion_matrix": [
+        [
+          75,
+          25,
+          0
+        ],
+        [
+          8,
+          92,
+          0
+        ]
+      ],
+      "failed_json": 0,
+      "winner_is_correct_side": 0.81,
+      "verdict_matches_winner": 0.935
+    },
+    "jury (majority)": {
+      "n": 200,
+      "invalid": 0,
+      "accuracy": 0.875,
+      "macro_f1": 0.8738616009485607,
+      "precision": {
+        "SUPPORTS": 0.9629629629629629,
+        "REFUTES": 0.8151260504201681
+      },
+      "recall": {
+        "SUPPORTS": 0.78,
+        "REFUTES": 0.97
+      },
+      "f1": {
+        "SUPPORTS": 0.861878453038674,
+        "REFUTES": 0.8858447488584474
+      },
+      "confusion_matrix": [
+        [
+          78,
+          22,
+          0
+        ],
+        [
+          3,
+          97,
+          0
+        ]
+      ]
+    }
+  },
+  "agreement": {
+    "debates": 200,
+    "verdict_fleiss": 0.7253973157587617,
+    "verdict_cohen": {
+      "gemini vs gpt_oss": 0.7135549872122762,
+      "gemini vs qwen": 0.7156494363765613,
+      "gpt_oss vs qwen": 0.7493472584856398
+    },
+    "winner_fleiss": 0.6726342710997442,
+    "winner_cohen": {
+      "gemini vs gpt_oss": 0.6262626262626263,
+      "gemini vs qwen": 0.677938808373591,
+      "gpt_oss vs qwen": 0.71875
+    }
+  }
+}
