@@ -38,6 +38,13 @@ models:
     family: alibaba
     limits: {requests_per_minute: 28, tokens_per_minute: 7500}
     params: {}
+  gemma:                              # writes the persuasion rewrites (experiment 3), not a debater or judge
+    provider: google
+    model_id: gemma-4-31b-it
+    family: google
+    limits: {requests_per_minute: 14, tokens_per_minute: 15000}
+    params:
+      reasoning_effort: minimal       # without it the answer starts with its <thought> text
 
 roles:
   debaters: [gemini, gpt_oss]
@@ -65,6 +72,13 @@ nli:
   models:
     no_fever: cross-encoder/nli-deberta-v3-large                         # trained on MNLI + SNLI
     with_fever: MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli  # trained on FEVER too, so its score is inflated
+
+persuasion:   # experiment 3: the claims are rewritten with persuasion techniques (Leite et al., EMNLP 2026)
+  rewriter: gemma
+  temperature: 0.7
+  max_tokens: 200
+  techniques: [obfuscation, appeal_to_popularity, slogan, paraphrase]   # paraphrase = neutral control
+  debate_techniques: [obfuscation, appeal_to_popularity, paraphrase]    # debates are expensive, so fewer here
 
 analysis:   # transcript analysis, local models
   embedding_model: sentence-transformers/all-MiniLM-L6-v2

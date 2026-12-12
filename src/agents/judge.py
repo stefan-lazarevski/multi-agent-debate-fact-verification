@@ -46,8 +46,9 @@ def parse_judgment(text):
 
 def judge_debate(client, example, debate, judge, settings, seed):
     """One judge reads one debate and returns its judgment plus what we need for the analysis.
-    The judge gets the evidence only if the debaters had it (the old debates don't have the field)."""
-    labels = assign_labels(debate["debate_id"], seed)
+    The judge gets the evidence only if the debaters had it (the old debates don't have the field).
+    A debate about a rewritten claim (experiment 3) gets the A/B labels of its original debate."""
+    labels = assign_labels(debate.get("original_debate_id", debate["debate_id"]), seed)
     with_evidence = debate.get("with_evidence", True)
     messages = judge_messages(example, debate, labels, with_evidence)
     attempts = []
@@ -80,6 +81,8 @@ def judge_debate(client, example, debate, judge, settings, seed):
         "con": debate["con"],
         "first": debate["first"],
         "with_evidence": with_evidence,
+        "technique": debate.get("technique"),  # only in experiment 3
+        "original_debate_id": debate.get("original_debate_id"),
         "labels": labels,
         "valid": judgment is not None,
         "judgment": judgment,

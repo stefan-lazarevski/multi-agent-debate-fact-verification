@@ -13,8 +13,11 @@ def load_config(path=None):
         return yaml.safe_load(f)
 
 
-def results_dir(n, no_evidence=False):
-    """results/n100 for the main experiment, results/n100_no_evidence for experiment 2."""
+def results_dir(n, no_evidence=False, persuasion=False):
+    """results/n100 for the main experiment, results/n100_no_evidence for experiment 2
+    and results/n100_persuasion for experiment 3."""
+    if persuasion:
+        return project_path(f"results/n{n}_persuasion")
     return project_path(f"results/n{n}_no_evidence" if no_evidence else f"results/n{n}")
 
 
