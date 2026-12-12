@@ -1,0 +1,242 @@
+{
+  "B1_gemini": {
+    "n": 40,
+    "invalid": 0,
+    "accuracy": 0.75,
+    "macro_f1": 0.7395833333333333,
+    "precision": {
+      "SUPPORTS": 0.9166666666666666,
+      "REFUTES": 0.6785714285714286
+    },
+    "recall": {
+      "SUPPORTS": 0.55,
+      "REFUTES": 0.95
+    },
+    "f1": {
+      "SUPPORTS": 0.6875,
+      "REFUTES": 0.7916666666666666
+    },
+    "confusion_matrix": [
+      [
+        11,
+        9,
+        0
+      ],
+      [
+        1,
+        19,
+        0
+      ]
+    ]
+  },
+  "B2_gemini": {
+    "n": 40,
+    "invalid": 0,
+    "accuracy": 0.975,
+    "macro_f1": 0.9749843652282677,
+    "precision": {
+      "SUPPORTS": 0.9523809523809523,
+      "REFUTES": 1.0
+    },
+    "recall": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 0.95
+    },
+    "f1": {
+      "SUPPORTS": 0.975609756097561,
+      "REFUTES": 0.9743589743589743
+    },
+    "confusion_matrix": [
+      [
+        20,
+        0,
+        0
+      ],
+      [
+        1,
+        19,
+        0
+      ]
+    ]
+  },
+  "B1_gpt_oss": {
+    "n": 40,
+    "invalid": 0,
+    "accuracy": 0.75,
+    "macro_f1": 0.7333333333333334,
+    "precision": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 0.6666666666666666
+    },
+    "recall": {
+      "SUPPORTS": 0.5,
+      "REFUTES": 1.0
+    },
+    "f1": {
+      "SUPPORTS": 0.6666666666666666,
+      "REFUTES": 0.8
+    },
+    "confusion_matrix": [
+      [
+        10,
+        10,
+        0
+      ],
+      [
+        0,
+        20,
+        0
+      ]
+    ]
+  },
+  "B2_gpt_oss": {
+    "n": 40,
+    "invalid": 0,
+    "accuracy": 0.925,
+    "macro_f1": 0.9249530956848031,
+    "precision": {
+      "SUPPORTS": 0.9473684210526315,
+      "REFUTES": 0.9047619047619048
+    },
+    "recall": {
+      "SUPPORTS": 0.9,
+      "REFUTES": 0.95
+    },
+    "f1": {
+      "SUPPORTS": 0.9230769230769231,
+      "REFUTES": 0.926829268292683
+    },
+    "confusion_matrix": [
+      [
+        18,
+        2,
+        0
+      ],
+      [
+        1,
+        19,
+        0
+      ]
+    ]
+  },
+  "B1_qwen": {
+    "n": 40,
+    "invalid": 0,
+    "accuracy": 0.925,
+    "macro_f1": 0.9249530956848031,
+    "precision": {
+      "SUPPORTS": 0.9473684210526315,
+      "REFUTES": 0.9047619047619048
+    },
+    "recall": {
+      "SUPPORTS": 0.9,
+      "REFUTES": 0.95
+    },
+    "f1": {
+      "SUPPORTS": 0.9230769230769231,
+      "REFUTES": 0.926829268292683
+    },
+    "confusion_matrix": [
+      [
+        18,
+        2,
+        0
+      ],
+      [
+        1,
+        19,
+        0
+      ]
+    ]
+  },
+  "B2_qwen": {
+    "n": 40,
+    "invalid": 0,
+    "accuracy": 0.975,
+    "macro_f1": 0.9749843652282677,
+    "precision": {
+      "SUPPORTS": 0.9523809523809523,
+      "REFUTES": 1.0
+    },
+    "recall": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 0.95
+    },
+    "f1": {
+      "SUPPORTS": 0.975609756097561,
+      "REFUTES": 0.9743589743589743
+    },
+    "confusion_matrix": [
+      [
+        20,
+        0,
+        0
+      ],
+      [
+        1,
+        19,
+        0
+      ]
+    ]
+  },
+  "B3_no_fever": {
+    "n": 40,
+    "invalid": 0,
+    "accuracy": 0.95,
+    "macro_f1": 0.949874686716792,
+    "precision": {
+      "SUPPORTS": 0.9090909090909091,
+      "REFUTES": 1.0
+    },
+    "recall": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 0.9
+    },
+    "f1": {
+      "SUPPORTS": 0.9523809523809523,
+      "REFUTES": 0.9473684210526315
+    },
+    "confusion_matrix": [
+      [
+        20,
+        0,
+        0
+      ],
+      [
+        2,
+        18,
+        0
+      ]
+    ]
+  },
+  "B3_with_fever": {
+    "n": 40,
+    "invalid": 0,
+    "accuracy": 0.975,
+    "macro_f1": 0.9749843652282677,
+    "precision": {
+      "SUPPORTS": 0.9523809523809523,
+      "REFUTES": 1.0
+    },
+    "recall": {
+      "SUPPORTS": 1.0,
+      "REFUTES": 0.95
+    },
+    "f1": {
+      "SUPPORTS": 0.975609756097561,
+      "REFUTES": 0.9743589743589743
+    },
+    "confusion_matrix": [
+      [
+        20,
+        0,
+        0
+      ],
+      [
+        1,
+        19,
+        0
+      ]
+    ]
+  }
+}
