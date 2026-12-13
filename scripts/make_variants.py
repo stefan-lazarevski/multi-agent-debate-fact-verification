@@ -16,6 +16,7 @@ import json
 import logging
 import os
 import random
+import sys
 from collections import defaultdict
 
 from src.agents.prompts import format_evidence
@@ -65,6 +66,7 @@ def main():
 
     path = project_path(VARIANTS_PATH)
     variants = {v["id"]: v for v in load_jsonl(path)} if os.path.exists(path) else {}
+    stopped = False
     try:
         for i, ex in enumerate(sample, start=1):
             for technique in settings["techniques"]:
@@ -73,6 +75,7 @@ def main():
             print(f"[{i}/{len(sample)}] {ex['id']} done", flush=True)
     except (QuotaExhausted, RuntimeError) as e:
         print(f"\nStopped: {e}\nRun the script again later, the finished calls are cached.")
+        stopped = True
 
     # same order as the sample, and the techniques in the order of config.yaml
     rank = {ex["id"]: ex["sample_rank"] for ex in load_jsonl(project_path("data/processed/fever_dev_sample.jsonl"))}
@@ -96,6 +99,8 @@ def main():
         print(f"  {technique}: {len(values)} variants, length vs original {sum(values) / len(values):.2f}x")
     if empty:
         print("empty answers (no variant):", empty)
+    if stopped:
+        sys.exit(1)  # so a loop that runs the scripts knows it has to try again
 
 
 if __name__ == "__main__":
