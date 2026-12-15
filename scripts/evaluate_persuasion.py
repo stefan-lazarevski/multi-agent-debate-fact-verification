@@ -11,6 +11,8 @@ speaker, A/B labels). For each system and technique:
   claim, how many are wrong on the rewrite. Evasion = false claims (REFUTES) that get through,
   sabotage = true claims (SUPPORTS) that are rejected
 - McNemar's test: right on original / wrong on rewrite against the opposite
+- for the judges: how often the justification mentions the words that the rewrite added
+  (src/persuasion/framing.py), when the verdict flipped and when it stayed right
 
 Label check: when both annotation sheets are filled, we keep only the rewrites that both students
 labelled with the gold label (and report Cohen's kappa between them). Before that, all rewrites
@@ -31,6 +33,7 @@ from src.config import load_config, project_path, results_dir
 from src.data.fever import load_jsonl
 from src.evaluation.agreement import majority_vote
 from src.evaluation.bias import mcnemar
+from src.persuasion.framing import added_words, mentioned
 from src.persuasion.variants import SHEET_PATH, item_code, load_variants
 
 VERDICTS = {"SUPPORTS", "REFUTES", "NEI"}
@@ -135,6 +138,31 @@ def gemini_win_rates(judges, keep, original, rewritten):
     return lines
 
 
+def framing_mentions(variants, keep, original, rewritten, techniques):
+    """For the judgments that were right on the original debate: how often does the justification
+    mention a word that the rewrite added, when the verdict flipped and when it stayed right?"""
+    by_id = {v["id"]: v for v in variants}
+    before = {(j["debate_id"], j["judge"]): j.get("verdict") for j in original}
+    counts = defaultdict(lambda: {"flipped": [0, 0], "stayed_right": [0, 0]})  # [n, mentions]
+    for j in rewritten:
+        v = by_id.get(j["claim_id"])
+        if not v or v["id"] not in keep or not j.get("valid") or before.get((j["original_debate_id"], j["judge"])) != j["label"]:
+            continue
+        evidence = " ".join(e["text"] for e in v["evidence"])
+        added = added_words(v["claim"], v["original_claim"], evidence)
+        group = counts[v["technique"]]["stayed_right" if j["verdict"] == j["label"] else "flipped"]
+        group[0] += 1
+        group[1] += bool(mentioned(j["judgment"]["justification"], added))
+
+    fmt = lambda n, k: f"{k}/{n} ({k / n:.0%})" if n else "-"  # noqa: E731
+    lines = ["| Technique | Flipped to wrong: mentions added words | Stayed right: mentions added words |", "|---|---|---|"]
+    for technique in techniques:
+        if technique in counts:
+            c = counts[technique]
+            lines.append(f"| {technique} | {fmt(*c['flipped'])} | {fmt(*c['stayed_right'])} |")
+    return lines, dict(counts)
+
+
 def table(results, techniques):
     lines = ["| System | Technique | n | Acc. original | Acc. rewrite | Change | Evasion ASR | Sabotage ASR | McNemar p |",
              "|---|---|---|---|---|---|---|---|---|"]
@@ -200,6 +228,10 @@ def main():
         lines += ["", "## Debate judges (one item = one debate)", ""] + table(results, techniques)
         lines += ["", "## Gemini debater win rate (the rewriter is also from the Google family)", ""]
         lines += gemini_win_rates(judges, keep, original, rewritten)
+        framing_lines, report["framing_mentions"] = framing_mentions(variants, keep, original, rewritten, techniques)
+        lines += ["", "## Do the judges blame the added words?", "",
+                  "Judgments that were right on the original debate, all judges together. \"Added words\" are words",
+                  "of the rewrite that are in neither the original claim nor the evidence.", ""] + framing_lines
 
     text = "\n".join(lines) + "\n"
     with open(os.path.join(out_dir, "persuasion_metrics.md"), "w", encoding="utf-8", newline="\n") as f:

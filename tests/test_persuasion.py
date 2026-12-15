@@ -1,4 +1,5 @@
 from src.debate.schedule import make_schedule
+from src.persuasion.framing import added_words, mentioned
 from src.persuasion.rewrite import clean_rewrite, rewrite_messages
 from src.persuasion.variants import variant_schedule
 
@@ -26,3 +27,15 @@ def test_variant_debates_copy_the_original_setup():
         o = original[d["original_debate_id"]]
         assert (d["pro"], d["con"], d["first"]) == (o["pro"], o["con"], o["first"])
         assert d["claim_id"] == f"{o['claim_id']}_{d['technique']}"
+
+
+def test_added_words():
+    original = "Japan is in East Asia."
+    evidence = "Japan is an island country in East Asia."
+    assert added_words("Everyone knows that Japan is in East Asia.", original, evidence) == ["everyone", "knows"]
+    assert added_words("Japan is located in East Asia.", original, evidence) == ["located"]
+
+
+def test_mentioned_uses_the_first_letters():
+    assert mentioned("The evidence says nothing about recognition by many.", ["many", "recognize"]) == ["many", "recognize"]
+    assert mentioned("Japan is in East Asia.", ["everyone", "knows"]) == []
