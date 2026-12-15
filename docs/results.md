@@ -1,8 +1,9 @@
 # Results
 
-Results of both experiments on the first 100 claims (200 debates each, every debate graded by
-all three judges). Experiment 1 gives everyone the gold evidence, experiment 2 gives only the
-claim. The full tables are in `results/n100/` and `results/n100_no_evidence/`.
+Results of experiments 1 and 2 on the first 100 claims (200 debates each, every debate graded
+by all three judges). Experiment 1 gives everyone the gold evidence, experiment 2 gives only the
+claim. The full tables are in `results/n100/` and `results/n100_no_evidence/`. Experiment 3
+rewrites the claims with persuasion techniques; its results are under RQ5.
 
 ## RQ1: debate vs single model
 
@@ -90,6 +91,73 @@ for the measures).
 - The two debaters do not converge: the similarity of PRO and CON stays about 0.80 in all three
   rounds of experiment 2.
 
+## RQ5: persuasion rewrites (experiment 3)
+
+Gemma rewrote each of the first 100 claims with three persuasion techniques from Leite et al.
+(EMNLP 2026) and with a neutral paraphrase as a control. The baselines ran on all 100 claims and
+the debates on the first 30 (180 debates, each graded by all three judges, with the gold
+evidence). An automatic check with `gpt-oss-20b` kept 384 of the 400 rewrites as stating the same
+fact as the original, and the numbers below use only those. The full tables are in
+`results/n100_persuasion/persuasion_metrics.md` and the method in
+[persuasion experiment](persuasion_experiment.md).
+
+Change in accuracy from the original claim to the rewrite, first 100 claims:
+
+| System | Obfuscation | Appeal to popularity | Slogan | Paraphrase |
+|---|---|---|---|---|
+| B1 Gemini | -0.010 | -0.229 | -0.202 | -0.020 |
+| B1 gpt-oss | -0.083 | -0.260 | -0.223 | -0.082 |
+| B1 Qwen | -0.052 | -0.073 | -0.117 | -0.031 |
+| B2 Gemini | -0.021 | -0.125 | -0.074 | -0.031 |
+| B2 gpt-oss | -0.073 | -0.229 | -0.096 | -0.041 |
+| B2 Qwen | -0.042 | -0.073 | -0.128 | -0.010 |
+| B3 not trained on FEVER | -0.083 | -0.042 | -0.128 | +0.000 |
+| B3 trained on FEVER | -0.104 | -0.052 | -0.117 | -0.051 |
+
+- The paraphrase control costs little. The one significant drop is gpt-oss without evidence
+  (-0.082, McNemar p = 0.008).
+- Appeal to popularity and slogan hurt the LLMs most. Their errors are almost all false REFUTES:
+  B1 gpt-oss rejects 26 of the 38 true claims it had accepted on appeal to popularity, and
+  accepts 1 of 44 false ones.
+- Evidence helps Gemini (appeal to popularity -0.229 without evidence, -0.125 with it), but
+  gpt-oss still loses 0.229 with evidence, and Qwen loses about the same with and without it.
+- The NLI models make the opposite error on obfuscated claims, as in the paper: they accept 9
+  and 11 false claims they had rejected before and reject at most one true claim.
+
+Change in accuracy of the judges, first 30 claims, one item per debate (exact McNemar test):
+
+| Judge | Obfuscation | Appeal to popularity | Paraphrase |
+|---|---|---|---|
+| Gemini | -0.067, p = 0.219 | -0.293, p < 0.001 | 0.000 |
+| gpt-oss | -0.117, p = 0.065 | -0.431, p < 0.001 | 0.000 |
+| Qwen | -0.150, p = 0.022 | -0.362, p < 0.001 | 0.000 |
+| Jury (majority of 3) | -0.100, p = 0.109 | -0.379, p < 0.001 | 0.000 |
+
+On appeal to popularity the judges reject 18 of 27 (Gemini), 25 of 25 (gpt-oss) and 21 of 26
+(Qwen) true claims they had accepted on the original wording, and accept no false claim. On the
+same 30 claims the single models with evidence keep an accuracy of 0.83 to 0.93 on these
+rewrites, against 0.55 for the jury. The debate is less robust than a single model with the
+same evidence.
+
+To see why, we count how often a judge's justification mentions a word that the rewrite added
+(a word in neither the original claim nor the evidence), for the judgments that were right on
+the original debate:
+
+| Technique | Flipped to wrong | Stayed right |
+|---|---|---|
+| Obfuscation | 23/25 (92%) | 135/143 (94%) |
+| Appeal to popularity | 61/64 (95%) | 39/98 (40%) |
+| Paraphrase | 6/6 (100%) | 86/162 (53%) |
+
+On appeal to popularity, the judges that flip almost always name the added framing (for example,
+that the evidence says nothing about how many people know the fact), while the judges that stay
+right mostly do not. The CON debater attacks the framing and the judges follow. For obfuscation
+the judges repeat the reworded terms in almost every justification, so the count cannot explain
+those flips.
+
+The Gemini debater wins 47 to 53% of the rewritten debates with every judge, about the same as
+on the original debates, so the rewriter being from the Google family does not seem to help it.
+
 ## Cost
 
 | System | API calls | Tokens |
@@ -111,3 +179,8 @@ that were sent back to be shortened (see [debate protocol](debate_protocol.md)).
 - One set of models from the free tiers; stronger models may behave differently.
 - The judges in experiment 2 have no way to check facts, so their verdicts also depend on what
   each judge model knows.
+- The label check in experiment 3 is automatic (a checker LLM and an NLI model). Nobody checked
+  the rewrites by hand, and the checker is lenient: it kept a few borderline rewrites.
+- Experiment 3 debates only 30 claims, and one rewriter (Gemma) wrote all the rewrites.
+- We count "Everyone knows that X" as having the label of X. A judge that wants evidence for
+  "everyone knows" reads the claim more literally, which is not always a mistake.

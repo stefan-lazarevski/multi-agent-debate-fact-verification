@@ -212,7 +212,7 @@ limitations are in [docs/persuasion_experiment.md](docs/persuasion_experiment.md
 ## Documentation
 
 - [Results](docs/results.md): accuracy, judge bias, agreement, language of the debates and cost
-  for both experiments.
+  for experiments 1 and 2, and the persuasion results of experiment 3.
 - [Data preparation](docs/data_preparation.md): how the claim sample is chosen, how the
   evidence is extracted, and how the FEVER text is cleaned.
 - [Debate protocol and baselines](docs/debate_protocol.md): rounds, side swapping, speaking
