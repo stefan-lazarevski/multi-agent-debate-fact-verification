@@ -1,4 +1,3 @@
-import hashlib
 import os
 
 from src.config import project_path
@@ -6,7 +5,7 @@ from src.data.fever import load_jsonl
 from src.debate.schedule import make_schedule
 
 VARIANTS_PATH = "data/processed/persuasion_variants.jsonl"
-SHEET_PATH = "data/annotations/persuasion_annotator{}.csv"  # manual label check, one sheet per student
+CHECK_PATH = "data/processed/persuasion_label_check.jsonl"  # automatic label check
 
 
 def load_variants(n, techniques=None):
@@ -17,11 +16,6 @@ def load_variants(n, techniques=None):
     first_ids = {ex["id"] for ex in load_jsonl(project_path("data/processed/fever_dev_sample.jsonl"))[:n]}
     return [v for v in load_jsonl(path)
             if v["original_id"] in first_ids and v["claim"] and (techniques is None or v["technique"] in techniques)]
-
-
-def item_code(variant_id):
-    # the annotation sheets use a short code instead of the variant id, because the id shows the technique
-    return hashlib.sha1(variant_id.encode()).hexdigest()[:8]
 
 
 def variant_schedule(sample, variants, debaters, seed):

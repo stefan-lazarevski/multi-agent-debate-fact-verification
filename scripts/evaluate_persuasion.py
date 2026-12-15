@@ -14,64 +14,59 @@ speaker, A/B labels). For each system and technique:
 - for the judges: how often the justification mentions the words that the rewrite added
   (src/persuasion/framing.py), when the verdict flipped and when it stayed right
 
-Label check: when both annotation sheets are filled, we keep only the rewrites that both students
-labelled with the gold label (and report Cohen's kappa between them). Before that, all rewrites
-are used and the report says so. The NLI model gives a second, automatic check.
+Label check (automatic): we keep only the rewrites that the checker LLM marked SAME
+(scripts/check_variants.py). Before that check is run, all rewrites are used and the report says
+so. The NLI model gives a second check: does it give the same answer as on the original claim?
 
 Results go to results/n{N}_persuasion/persuasion_metrics.md and .json.
 """
 
 import argparse
-import csv
 import json
 import os
 from collections import defaultdict
-
-from sklearn.metrics import cohen_kappa_score
 
 from src.config import load_config, project_path, results_dir
 from src.data.fever import load_jsonl
 from src.evaluation.agreement import majority_vote
 from src.evaluation.bias import mcnemar
 from src.persuasion.framing import added_words, mentioned
-from src.persuasion.variants import SHEET_PATH, item_code, load_variants
+from src.persuasion.variants import CHECK_PATH, load_variants
 
-VERDICTS = {"SUPPORTS", "REFUTES", "NEI"}
-
-
-def read_sheet(path):
-    if not os.path.exists(path):
-        return {}
-    with open(path, encoding="utf-8-sig", newline="") as f:
-        return {r["item"]: r["verdict"].strip().upper() for r in csv.DictReader(f)}
+def nli_same_answer(variants, original, rewritten):
+    """{rewrite id: True if B3_no_fever gives the same answer as on the original claim}"""
+    before = {p["claim_id"]: p["prediction"] for p in original if p["system"] == "B3_no_fever"}
+    after = {p["claim_id"]: p["prediction"] for p in rewritten if p["system"] == "B3_no_fever"}
+    return {v["id"]: before[v["original_id"]] == after[v["id"]]
+            for v in variants if v["original_id"] in before and v["id"] in after}
 
 
-def label_check(variants):
+def label_check(variants, nli, techniques):
     """Returns (ids of the rewrites to keep, report lines, numbers for the json)."""
-    sheets = [read_sheet(project_path(SHEET_PATH.format(i))) for i in (1, 2)]
-    pairs = [(v, [s.get(item_code(v["id"]), "") for s in sheets]) for v in variants]
-    if not all(all(a in VERDICTS for a in answers) for _, answers in pairs):
-        missing = sum(not all(a in VERDICTS for a in answers) for _, answers in pairs)
-        lines = [f"**Not done yet:** {missing}/{len(pairs)} rewrites still need a verdict from both annotators, "
-                 "so all rewrites are used below."]
+    path = project_path(CHECK_PATH)
+    checks = {r["id"]: r["check"] for r in load_jsonl(path)} if os.path.exists(path) else {}
+    if not all(v["id"] in checks for v in variants):
+        lines = ["**Not done yet:** run scripts.check_variants first, so all rewrites are used below."]
         return {v["id"] for v in variants}, lines, None
 
-    first, second = [a[0] for _, a in pairs], [a[1] for _, a in pairs]
-    kappa = cohen_kappa_score(first, second)
-    keep = {v["id"] for v, answers in pairs if all(a == v["label"] for a in answers)}
-    by_technique = defaultdict(lambda: [0, 0, 0, 0])  # n, annotator 1 ok, annotator 2 ok, both ok
-    for v, answers in pairs:
-        row = by_technique[v["technique"]]
-        row[0] += 1
-        row[1] += answers[0] == v["label"]
-        row[2] += answers[1] == v["label"]
-        row[3] += v["id"] in keep
-    lines = [f"Cohen's kappa between the annotators: {kappa:.3f} ({len(pairs)} rewrites, labels SUPPORTS/REFUTES/NEI)", "",
-             "| Technique | n | Label kept (annotator 1) | Label kept (annotator 2) | Kept by both = used |",
-             "|---|---|---|---|---|"]
-    for technique, (n, a1, a2, both) in by_technique.items():
-        lines.append(f"| {technique} | {n} | {a1 / n:.0%} | {a2 / n:.0%} | {both}/{n} |")
-    return keep, lines, {"kappa": kappa, "kept": len(keep), "total": len(pairs)}
+    keep = {v["id"] for v in variants if checks[v["id"]] == "SAME"}
+    checker = next(iter(load_jsonl(path)))["checker"]
+    lines = [f"The checker ({checker}) compares every rewrite with its original claim; only the rewrites marked",
+             "SAME are used below. The NLI model (B3_no_fever) is a second, independent check.", "",
+             "| Technique | n | Checker: SAME (used) | NLI: same answer as on the original |", "|---|---|---|---|"]
+    numbers = {}
+    for technique in techniques:
+        ids = [v["id"] for v in variants if v["technique"] == technique]
+        if not ids:
+            continue
+        same = sum(i in keep for i in ids)
+        nli_ok = sum(nli.get(i, False) for i in ids)
+        lines.append(f"| {technique} | {len(ids)} | {same}/{len(ids)} | {nli_ok}/{len(ids)} |")
+        numbers[technique] = {"n": len(ids), "checker_same": same, "nli_same": nli_ok}
+    both = [i for i in nli if i in checks]
+    agree = sum((checks[i] == "SAME") == nli[i] for i in both)
+    lines += ["", f"The two checks agree on {agree}/{len(both)} rewrites."]
+    return keep, lines, {"kept": len(keep), "total": len(variants), "agree": agree, "by_technique": numbers}
 
 
 def compare(pairs):
@@ -192,27 +187,20 @@ def main():
     out_dir = results_dir(args.n, persuasion=True)
     original_dir = results_dir(args.original_n)
     variants = load_variants(args.n)
-    keep, check_lines, check_numbers = label_check(variants)
+    base_path = os.path.join(out_dir, "baselines.jsonl")
+    has_baselines = os.path.exists(base_path)
+    if has_baselines:
+        rewritten = load_jsonl(base_path)
+        original = load_jsonl(os.path.join(original_dir, "baselines.jsonl"))
+    nli = nli_same_answer(variants, original, rewritten) if has_baselines else {}
+    keep, check_lines, check_numbers = label_check(variants, nli, techniques)
 
     report = {"label_check": check_numbers, "baselines": {}, "judges": {}}
     lines = [f"# Experiment 3: persuasion rewrites of the first {args.n} claims", "",
              f"Rewriter: {variants[0]['rewriter']}. Compared with experiment 1 ({os.path.relpath(original_dir, project_path('.'))}).",
-             "", "## Label check", ""] + check_lines
+             "", "## Label check (automatic)", ""] + check_lines
 
-    # automatic check: does the NLI model (not trained on FEVER) give the same answer as on the original claim?
-    base_path = os.path.join(out_dir, "baselines.jsonl")
-    if os.path.exists(base_path):
-        rewritten = load_jsonl(base_path)
-        original = load_jsonl(os.path.join(original_dir, "baselines.jsonl"))
-        nli = baseline_pairs(variants, {v["id"] for v in variants}, original, rewritten).get("B3_no_fever", {})
-        if nli:
-            lines += ["", "NLI check (B3_no_fever gives the same answer as on the original claim, all rewrites):", "",
-                      "| Technique | Same answer |", "|---|---|"]
-            for technique in techniques:
-                same = [o == r for _, o, r in nli.get(technique, [])]
-                if same:
-                    lines.append(f"| {technique} | {sum(same)}/{len(same)} |")
-
+    if has_baselines:
         results = {s: {t: compare(p) for t, p in per.items()}
                    for s, per in sorted(baseline_pairs(variants, keep, original, rewritten).items())}
         report["baselines"] = results

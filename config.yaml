@@ -38,6 +38,13 @@ models:
     family: alibaba
     limits: {requests_per_minute: 28, tokens_per_minute: 7500}
     params: {}
+  gpt_oss_small:                      # checks the persuasion rewrites (experiment 3), not a debater or judge
+    provider: groq
+    model_id: openai/gpt-oss-20b
+    family: openai
+    limits: {requests_per_minute: 28, tokens_per_minute: 7500}
+    params:
+      reasoning_effort: low
   gemma:                              # writes the persuasion rewrites (experiment 3), not a debater or judge
     provider: google
     model_id: gemma-4-31b-it
@@ -79,6 +86,9 @@ persuasion:   # experiment 3: the claims are rewritten with persuasion technique
   max_tokens: 200
   techniques: [obfuscation, appeal_to_popularity, slogan, paraphrase]   # paraphrase = neutral control
   debate_techniques: [obfuscation, appeal_to_popularity, paraphrase]    # debates are expensive, so fewer here
+  checker: gpt_oss_small        # automatic label check, a different family than the rewriter
+  check_batch: 10               # pairs per request (Groq allows 100 requests per model per day)
+  check_max_tokens: 3000
 
 analysis:   # transcript analysis, local models
   embedding_model: sentence-transformers/all-MiniLM-L6-v2
