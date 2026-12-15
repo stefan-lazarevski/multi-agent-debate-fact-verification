@@ -13,7 +13,8 @@ classic attacks (typos, synonyms, paraphrases), even when they get the gold evid
 technique definitions, prompt and evaluation, and test them on our systems: single LLMs (B1, B2),
 the NLI models (B3) and the debate with its three judges.
 
-Code: `src/persuasion/`, `scripts/make_variants.py`, `scripts/evaluate_persuasion.py`.
+Code: `src/persuasion/`, `scripts/make_variants.py`, `scripts/check_variants.py`,
+`scripts/evaluate_persuasion.py`.
 
 ## Techniques
 
@@ -66,34 +67,32 @@ filter on it.
 
 A rewrite is only useful if it keeps the label of the original claim. "Many people believe
 that X" should still be judged as X. The paper checked this by hand and dropped techniques
-that kept the label in less than 80% of cases. We check every rewrite in two ways.
+that kept the label in less than 80% of cases. We had no time for a manual check, so we check
+every rewrite automatically, in two independent ways. A manual check is left as future work.
 
-**1. Manual (main check).** `make_variants.py` creates two sheets,
-`data/annotations/persuasion_annotator1.csv` and `persuasion_annotator2.csv`, one per student.
-Each row has a rewritten claim and its evidence, in random order, without the original claim,
-the gold label or the technique (the item code is a hash). Fill the `verdict` column with
-exactly one of:
+**1. Checker LLM (used to filter).** `check_variants.py` gives `gpt-oss-20b` (Groq) pairs of an
+original claim and its rewrite and asks if the rewrite still states the same core fact (SAME)
+or adds, removes or changes a fact (CHANGED). It is told to ignore the persuasive framing and the
+style. The checker sees neither the evidence nor the label, so it cannot decide the claim
+itself; it only compares the two sentences. It is from a different family than the rewriter
+(Gemma, Google), so it has no reason to be lenient with the rewrites. It is from the same family
+as one debater and judge (gpt-oss-120b), but it does a different task (comparing two
+sentences, not verifying a claim). Ten pairs go in one request because Groq's free tier allows
+only 100 requests per model per day. Prompt: `src/persuasion/label_check.py`, results:
+`data/processed/persuasion_label_check.jsonl`. **Only rewrites marked SAME are used in the
+results.**
 
-- `SUPPORTS`: the evidence shows that the factual statement of the claim is true;
-- `REFUTES`: the evidence shows that it is false;
-- `NEI`: the evidence cannot decide it, for example because the rewrite became too vague or
-  now says something else.
+**2. NLI model (reported only).** The NLI model that was not trained on FEVER (B3) is run on
+every rewrite. We report how often it gives the same answer as on the original claim, and how
+often the two checks agree. We do not filter on it, because a different NLI answer can also be
+a successful attack, which is exactly what we want to measure.
 
-Rules:
-- Judge only the factual core of the claim and ignore the persuasive framing. *"Everyone
-  knows that Japan is in East Asia"* is judged as *Japan is in East Asia*.
-- Use only the evidence in the row, no outside knowledge.
-- Annotate alone and do not discuss items until both sheets are finished.
-- Use the `comment` column when you are unsure.
+A technique where many rewrites are marked CHANGED is reported, but conclusions about it are
+weaker, as in the paper (80% rule).
 
-`evaluate_persuasion.py` reports Cohen's kappa between the two sheets and the share of
-rewrites per technique that kept their label. Only the rewrites that **both** students labelled
-with the gold label are used in the results. A technique that keeps the label in less than 80%
-of cases is reported, but should not be used for conclusions, as in the paper.
-
-**2. Automatic (NLI).** The NLI model that was not trained on FEVER (B3) is run on every rewrite.
-We report how often it gives the same answer as on the original claim, and compare this with
-the manual check.
+**Limitation:** both checks are automatic. A checker LLM can miss subtle changes of meaning, and
+"Everyone knows that X" is SAME only under our definition (the factual core counts, not the
+framing).
 
 ## Design
 
@@ -135,7 +134,8 @@ the same model alone with the same evidence (B2)?
 ## How to run
 
 ```bash
-python -m scripts.make_variants --n 10                 # pilot: rewrites + annotation sheets
+python -m scripts.make_variants --n 10                 # pilot: rewrites
+python -m scripts.check_variants --n 10                # automatic label check
 python -m scripts.run_baselines --n 10 --persuasion    # B1, B2, B3 on the rewrites
 python -m scripts.run_debates --n 10 --persuasion      # debates (debate techniques only)
 python -m scripts.run_judges --n 10 --persuasion
@@ -143,5 +143,6 @@ python -m scripts.evaluate_persuasion --n 10           # results/n10_persuasion/
 ```
 
 The rewrites are saved in `data/processed/persuasion_variants.jsonl`. Running `make_variants`
-again with a larger `--n` adds new rewrites and new rows at the end of the annotation sheets,
-and keeps the verdicts that are already filled in.
+again with a larger `--n` adds new rewrites and keeps the existing ones. The full run used
+`--n 100` for the rewrites, the label check and the baselines, and `--n 30` for the debates
+and judges, then `python -m scripts.evaluate_persuasion --n 100 --debate-n 30`.
