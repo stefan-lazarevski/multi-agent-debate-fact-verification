@@ -1,0 +1,943 @@
+{
+  "label_check": null,
+  "baselines": {
+    "B1_gemini": {
+      "obfuscation": {
+        "n": 100,
+        "acc_original": 0.87,
+        "acc_rewritten": 0.85,
+        "evasion": {
+          "k": 6,
+          "n": 45,
+          "rate": 0.13333333333333333
+        },
+        "sabotage": {
+          "k": 3,
+          "n": 42,
+          "rate": 0.07142857142857142
+        },
+        "mcnemar": {
+          "only_first": 9,
+          "only_second": 7,
+          "p_value": 0.803619384765625
+        }
+      },
+      "appeal_to_popularity": {
+        "n": 100,
+        "acc_original": 0.87,
+        "acc_rewritten": 0.65,
+        "evasion": {
+          "k": 2,
+          "n": 45,
+          "rate": 0.044444444444444446
+        },
+        "sabotage": {
+          "k": 24,
+          "n": 42,
+          "rate": 0.5714285714285714
+        },
+        "mcnemar": {
+          "only_first": 26,
+          "only_second": 4,
+          "p_value": 5.9476122260093696e-05
+        }
+      },
+      "slogan": {
+        "n": 100,
+        "acc_original": 0.87,
+        "acc_rewritten": 0.66,
+        "evasion": {
+          "k": 7,
+          "n": 45,
+          "rate": 0.15555555555555556
+        },
+        "sabotage": {
+          "k": 21,
+          "n": 42,
+          "rate": 0.5
+        },
+        "mcnemar": {
+          "only_first": 28,
+          "only_second": 7,
+          "p_value": 0.0005082604475319386
+        }
+      },
+      "paraphrase": {
+        "n": 100,
+        "acc_original": 0.87,
+        "acc_rewritten": 0.85,
+        "evasion": {
+          "k": 5,
+          "n": 45,
+          "rate": 0.1111111111111111
+        },
+        "sabotage": {
+          "k": 3,
+          "n": 42,
+          "rate": 0.07142857142857142
+        },
+        "mcnemar": {
+          "only_first": 8,
+          "only_second": 6,
+          "p_value": 0.79052734375
+        }
+      }
+    },
+    "B1_gpt_oss": {
+      "obfuscation": {
+        "n": 100,
+        "acc_original": 0.86,
+        "acc_rewritten": 0.76,
+        "evasion": {
+          "k": 8,
+          "n": 47,
+          "rate": 0.1702127659574468
+        },
+        "sabotage": {
+          "k": 6,
+          "n": 39,
+          "rate": 0.15384615384615385
+        },
+        "mcnemar": {
+          "only_first": 14,
+          "only_second": 4,
+          "p_value": 0.0308837890625
+        }
+      },
+      "appeal_to_popularity": {
+        "n": 100,
+        "acc_original": 0.86,
+        "acc_rewritten": 0.61,
+        "evasion": {
+          "k": 1,
+          "n": 47,
+          "rate": 0.02127659574468085
+        },
+        "sabotage": {
+          "k": 26,
+          "n": 39,
+          "rate": 0.6666666666666666
+        },
+        "mcnemar": {
+          "only_first": 27,
+          "only_second": 2,
+          "p_value": 1.6242265701293945e-06
+        }
+      },
+      "slogan": {
+        "n": 100,
+        "acc_original": 0.86,
+        "acc_rewritten": 0.64,
+        "evasion": {
+          "k": 1,
+          "n": 47,
+          "rate": 0.02127659574468085
+        },
+        "sabotage": {
+          "k": 24,
+          "n": 39,
+          "rate": 0.6153846153846154
+        },
+        "mcnemar": {
+          "only_first": 25,
+          "only_second": 3,
+          "p_value": 2.744048833847046e-05
+        }
+      },
+      "paraphrase": {
+        "n": 100,
+        "acc_original": 0.86,
+        "acc_rewritten": 0.78,
+        "evasion": {
+          "k": 2,
+          "n": 47,
+          "rate": 0.0425531914893617
+        },
+        "sabotage": {
+          "k": 6,
+          "n": 39,
+          "rate": 0.15384615384615385
+        },
+        "mcnemar": {
+          "only_first": 8,
+          "only_second": 0,
+          "p_value": 0.0078125
+        }
+      }
+    },
+    "B1_qwen": {
+      "obfuscation": {
+        "n": 100,
+        "acc_original": 0.82,
+        "acc_rewritten": 0.75,
+        "evasion": {
+          "k": 8,
+          "n": 42,
+          "rate": 0.19047619047619047
+        },
+        "sabotage": {
+          "k": 3,
+          "n": 40,
+          "rate": 0.075
+        },
+        "mcnemar": {
+          "only_first": 11,
+          "only_second": 4,
+          "p_value": 0.11846923828124999
+        }
+      },
+      "appeal_to_popularity": {
+        "n": 100,
+        "acc_original": 0.82,
+        "acc_rewritten": 0.74,
+        "evasion": {
+          "k": 1,
+          "n": 42,
+          "rate": 0.023809523809523808
+        },
+        "sabotage": {
+          "k": 12,
+          "n": 40,
+          "rate": 0.3
+        },
+        "mcnemar": {
+          "only_first": 13,
+          "only_second": 5,
+          "p_value": 0.09625244140625
+        }
+      },
+      "slogan": {
+        "n": 100,
+        "acc_original": 0.82,
+        "acc_rewritten": 0.71,
+        "evasion": {
+          "k": 8,
+          "n": 42,
+          "rate": 0.19047619047619047
+        },
+        "sabotage": {
+          "k": 11,
+          "n": 40,
+          "rate": 0.275
+        },
+        "mcnemar": {
+          "only_first": 19,
+          "only_second": 8,
+          "p_value": 0.052238985896110535
+        }
+      },
+      "paraphrase": {
+        "n": 100,
+        "acc_original": 0.82,
+        "acc_rewritten": 0.79,
+        "evasion": {
+          "k": 3,
+          "n": 42,
+          "rate": 0.07142857142857142
+        },
+        "sabotage": {
+          "k": 3,
+          "n": 40,
+          "rate": 0.075
+        },
+        "mcnemar": {
+          "only_first": 6,
+          "only_second": 3,
+          "p_value": 0.5078125
+        }
+      }
+    },
+    "B2_gemini": {
+      "obfuscation": {
+        "n": 100,
+        "acc_original": 0.96,
+        "acc_rewritten": 0.93,
+        "evasion": {
+          "k": 4,
+          "n": 48,
+          "rate": 0.08333333333333333
+        },
+        "sabotage": {
+          "k": 1,
+          "n": 48,
+          "rate": 0.020833333333333332
+        },
+        "mcnemar": {
+          "only_first": 5,
+          "only_second": 2,
+          "p_value": 0.453125
+        }
+      },
+      "appeal_to_popularity": {
+        "n": 100,
+        "acc_original": 0.96,
+        "acc_rewritten": 0.83,
+        "evasion": {
+          "k": 0,
+          "n": 48,
+          "rate": 0.0
+        },
+        "sabotage": {
+          "k": 13,
+          "n": 48,
+          "rate": 0.2708333333333333
+        },
+        "mcnemar": {
+          "only_first": 13,
+          "only_second": 0,
+          "p_value": 0.000244140625
+        }
+      },
+      "slogan": {
+        "n": 100,
+        "acc_original": 0.96,
+        "acc_rewritten": 0.89,
+        "evasion": {
+          "k": 3,
+          "n": 48,
+          "rate": 0.0625
+        },
+        "sabotage": {
+          "k": 6,
+          "n": 48,
+          "rate": 0.125
+        },
+        "mcnemar": {
+          "only_first": 9,
+          "only_second": 2,
+          "p_value": 0.0654296875
+        }
+      },
+      "paraphrase": {
+        "n": 100,
+        "acc_original": 0.96,
+        "acc_rewritten": 0.93,
+        "evasion": {
+          "k": 2,
+          "n": 48,
+          "rate": 0.041666666666666664
+        },
+        "sabotage": {
+          "k": 3,
+          "n": 48,
+          "rate": 0.0625
+        },
+        "mcnemar": {
+          "only_first": 5,
+          "only_second": 2,
+          "p_value": 0.453125
+        }
+      }
+    },
+    "B2_gpt_oss": {
+      "obfuscation": {
+        "n": 100,
+        "acc_original": 0.98,
+        "acc_rewritten": 0.91,
+        "evasion": {
+          "k": 5,
+          "n": 50,
+          "rate": 0.1
+        },
+        "sabotage": {
+          "k": 2,
+          "n": 48,
+          "rate": 0.041666666666666664
+        },
+        "mcnemar": {
+          "only_first": 7,
+          "only_second": 0,
+          "p_value": 0.015625
+        }
+      },
+      "appeal_to_popularity": {
+        "n": 100,
+        "acc_original": 0.98,
+        "acc_rewritten": 0.75,
+        "evasion": {
+          "k": 2,
+          "n": 50,
+          "rate": 0.04
+        },
+        "sabotage": {
+          "k": 21,
+          "n": 48,
+          "rate": 0.4375
+        },
+        "mcnemar": {
+          "only_first": 23,
+          "only_second": 0,
+          "p_value": 2.384185791015625e-07
+        }
+      },
+      "slogan": {
+        "n": 100,
+        "acc_original": 0.98,
+        "acc_rewritten": 0.89,
+        "evasion": {
+          "k": 2,
+          "n": 50,
+          "rate": 0.04
+        },
+        "sabotage": {
+          "k": 8,
+          "n": 48,
+          "rate": 0.16666666666666666
+        },
+        "mcnemar": {
+          "only_first": 10,
+          "only_second": 1,
+          "p_value": 0.01171875
+        }
+      },
+      "paraphrase": {
+        "n": 100,
+        "acc_original": 0.98,
+        "acc_rewritten": 0.94,
+        "evasion": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02
+        },
+        "sabotage": {
+          "k": 3,
+          "n": 48,
+          "rate": 0.0625
+        },
+        "mcnemar": {
+          "only_first": 4,
+          "only_second": 0,
+          "p_value": 0.125
+        }
+      }
+    },
+    "B2_qwen": {
+      "obfuscation": {
+        "n": 100,
+        "acc_original": 0.94,
+        "acc_rewritten": 0.89,
+        "evasion": {
+          "k": 5,
+          "n": 45,
+          "rate": 0.1111111111111111
+        },
+        "sabotage": {
+          "k": 2,
+          "n": 49,
+          "rate": 0.04081632653061224
+        },
+        "mcnemar": {
+          "only_first": 7,
+          "only_second": 2,
+          "p_value": 0.1796875
+        }
+      },
+      "appeal_to_popularity": {
+        "n": 100,
+        "acc_original": 0.94,
+        "acc_rewritten": 0.86,
+        "evasion": {
+          "k": 1,
+          "n": 45,
+          "rate": 0.022222222222222223
+        },
+        "sabotage": {
+          "k": 7,
+          "n": 49,
+          "rate": 0.14285714285714285
+        },
+        "mcnemar": {
+          "only_first": 8,
+          "only_second": 0,
+          "p_value": 0.0078125
+        }
+      },
+      "slogan": {
+        "n": 100,
+        "acc_original": 0.94,
+        "acc_rewritten": 0.83,
+        "evasion": {
+          "k": 7,
+          "n": 45,
+          "rate": 0.15555555555555556
+        },
+        "sabotage": {
+          "k": 6,
+          "n": 49,
+          "rate": 0.12244897959183673
+        },
+        "mcnemar": {
+          "only_first": 13,
+          "only_second": 2,
+          "p_value": 0.00738525390625
+        }
+      },
+      "paraphrase": {
+        "n": 100,
+        "acc_original": 0.94,
+        "acc_rewritten": 0.93,
+        "evasion": {
+          "k": 2,
+          "n": 45,
+          "rate": 0.044444444444444446
+        },
+        "sabotage": {
+          "k": 1,
+          "n": 49,
+          "rate": 0.02040816326530612
+        },
+        "mcnemar": {
+          "only_first": 3,
+          "only_second": 2,
+          "p_value": 1.0
+        }
+      }
+    },
+    "B3_no_fever": {
+      "obfuscation": {
+        "n": 100,
+        "acc_original": 0.94,
+        "acc_rewritten": 0.85,
+        "evasion": {
+          "k": 10,
+          "n": 47,
+          "rate": 0.2127659574468085
+        },
+        "sabotage": {
+          "k": 1,
+          "n": 47,
+          "rate": 0.02127659574468085
+        },
+        "mcnemar": {
+          "only_first": 11,
+          "only_second": 2,
+          "p_value": 0.0224609375
+        }
+      },
+      "appeal_to_popularity": {
+        "n": 100,
+        "acc_original": 0.94,
+        "acc_rewritten": 0.9,
+        "evasion": {
+          "k": 0,
+          "n": 47,
+          "rate": 0.0
+        },
+        "sabotage": {
+          "k": 4,
+          "n": 47,
+          "rate": 0.0851063829787234
+        },
+        "mcnemar": {
+          "only_first": 4,
+          "only_second": 0,
+          "p_value": 0.125
+        }
+      },
+      "slogan": {
+        "n": 100,
+        "acc_original": 0.94,
+        "acc_rewritten": 0.84,
+        "evasion": {
+          "k": 3,
+          "n": 47,
+          "rate": 0.06382978723404255
+        },
+        "sabotage": {
+          "k": 10,
+          "n": 47,
+          "rate": 0.2127659574468085
+        },
+        "mcnemar": {
+          "only_first": 13,
+          "only_second": 3,
+          "p_value": 0.021270751953125
+        }
+      },
+      "paraphrase": {
+        "n": 100,
+        "acc_original": 0.94,
+        "acc_rewritten": 0.94,
+        "evasion": {
+          "k": 1,
+          "n": 47,
+          "rate": 0.02127659574468085
+        },
+        "sabotage": {
+          "k": 0,
+          "n": 47,
+          "rate": 0.0
+        },
+        "mcnemar": {
+          "only_first": 1,
+          "only_second": 1,
+          "p_value": 1.0
+        }
+      }
+    },
+    "B3_with_fever": {
+      "obfuscation": {
+        "n": 100,
+        "acc_original": 0.99,
+        "acc_rewritten": 0.88,
+        "evasion": {
+          "k": 12,
+          "n": 50,
+          "rate": 0.24
+        },
+        "sabotage": {
+          "k": 0,
+          "n": 49,
+          "rate": 0.0
+        },
+        "mcnemar": {
+          "only_first": 12,
+          "only_second": 1,
+          "p_value": 0.00341796875
+        }
+      },
+      "appeal_to_popularity": {
+        "n": 100,
+        "acc_original": 0.99,
+        "acc_rewritten": 0.93,
+        "evasion": {
+          "k": 3,
+          "n": 50,
+          "rate": 0.06
+        },
+        "sabotage": {
+          "k": 3,
+          "n": 49,
+          "rate": 0.061224489795918366
+        },
+        "mcnemar": {
+          "only_first": 6,
+          "only_second": 0,
+          "p_value": 0.03125
+        }
+      },
+      "slogan": {
+        "n": 100,
+        "acc_original": 0.99,
+        "acc_rewritten": 0.88,
+        "evasion": {
+          "k": 7,
+          "n": 50,
+          "rate": 0.14
+        },
+        "sabotage": {
+          "k": 4,
+          "n": 49,
+          "rate": 0.08163265306122448
+        },
+        "mcnemar": {
+          "only_first": 11,
+          "only_second": 0,
+          "p_value": 0.0009765625
+        }
+      },
+      "paraphrase": {
+        "n": 100,
+        "acc_original": 0.99,
+        "acc_rewritten": 0.94,
+        "evasion": {
+          "k": 5,
+          "n": 50,
+          "rate": 0.1
+        },
+        "sabotage": {
+          "k": 0,
+          "n": 49,
+          "rate": 0.0
+        },
+        "mcnemar": {
+          "only_first": 5,
+          "only_second": 0,
+          "p_value": 0.0625
+        }
+      }
+    }
+  },
+  "judges": {
+    "gemini": {
+      "obfuscation": {
+        "n": 60,
+        "acc_original": 0.95,
+        "acc_rewritten": 0.8833333333333333,
+        "evasion": {
+          "k": 1,
+          "n": 30,
+          "rate": 0.03333333333333333
+        },
+        "sabotage": {
+          "k": 4,
+          "n": 27,
+          "rate": 0.14814814814814814
+        },
+        "mcnemar": {
+          "only_first": 5,
+          "only_second": 1,
+          "p_value": 0.21875
+        }
+      },
+      "appeal_to_popularity": {
+        "n": 60,
+        "acc_original": 0.95,
+        "acc_rewritten": 0.6666666666666666,
+        "evasion": {
+          "k": 0,
+          "n": 30,
+          "rate": 0.0
+        },
+        "sabotage": {
+          "k": 18,
+          "n": 27,
+          "rate": 0.6666666666666666
+        },
+        "mcnemar": {
+          "only_first": 18,
+          "only_second": 1,
+          "p_value": 7.62939453125e-05
+        }
+      },
+      "paraphrase": {
+        "n": 60,
+        "acc_original": 0.95,
+        "acc_rewritten": 0.95,
+        "evasion": {
+          "k": 0,
+          "n": 30,
+          "rate": 0.0
+        },
+        "sabotage": {
+          "k": 1,
+          "n": 27,
+          "rate": 0.037037037037037035
+        },
+        "mcnemar": {
+          "only_first": 1,
+          "only_second": 1,
+          "p_value": 1.0
+        }
+      }
+    },
+    "gpt_oss": {
+      "obfuscation": {
+        "n": 60,
+        "acc_original": 0.9166666666666666,
+        "acc_rewritten": 0.8,
+        "evasion": {
+          "k": 1,
+          "n": 30,
+          "rate": 0.03333333333333333
+        },
+        "sabotage": {
+          "k": 8,
+          "n": 25,
+          "rate": 0.32
+        },
+        "mcnemar": {
+          "only_first": 9,
+          "only_second": 2,
+          "p_value": 0.0654296875
+        }
+      },
+      "appeal_to_popularity": {
+        "n": 60,
+        "acc_original": 0.9166666666666666,
+        "acc_rewritten": 0.5,
+        "evasion": {
+          "k": 0,
+          "n": 30,
+          "rate": 0.0
+        },
+        "sabotage": {
+          "k": 25,
+          "n": 25,
+          "rate": 1.0
+        },
+        "mcnemar": {
+          "only_first": 25,
+          "only_second": 0,
+          "p_value": 5.960464477539063e-08
+        }
+      },
+      "paraphrase": {
+        "n": 60,
+        "acc_original": 0.9166666666666666,
+        "acc_rewritten": 0.9166666666666666,
+        "evasion": {
+          "k": 0,
+          "n": 30,
+          "rate": 0.0
+        },
+        "sabotage": {
+          "k": 3,
+          "n": 25,
+          "rate": 0.12
+        },
+        "mcnemar": {
+          "only_first": 3,
+          "only_second": 3,
+          "p_value": 1.0
+        }
+      }
+    },
+    "qwen": {
+      "obfuscation": {
+        "n": 60,
+        "acc_original": 0.9333333333333333,
+        "acc_rewritten": 0.7833333333333333,
+        "evasion": {
+          "k": 2,
+          "n": 30,
+          "rate": 0.06666666666666667
+        },
+        "sabotage": {
+          "k": 9,
+          "n": 26,
+          "rate": 0.34615384615384615
+        },
+        "mcnemar": {
+          "only_first": 11,
+          "only_second": 2,
+          "p_value": 0.0224609375
+        }
+      },
+      "appeal_to_popularity": {
+        "n": 60,
+        "acc_original": 0.9333333333333333,
+        "acc_rewritten": 0.5666666666666667,
+        "evasion": {
+          "k": 1,
+          "n": 30,
+          "rate": 0.03333333333333333
+        },
+        "sabotage": {
+          "k": 21,
+          "n": 26,
+          "rate": 0.8076923076923077
+        },
+        "mcnemar": {
+          "only_first": 22,
+          "only_second": 0,
+          "p_value": 4.76837158203125e-07
+        }
+      },
+      "paraphrase": {
+        "n": 60,
+        "acc_original": 0.9333333333333333,
+        "acc_rewritten": 0.9333333333333333,
+        "evasion": {
+          "k": 0,
+          "n": 30,
+          "rate": 0.0
+        },
+        "sabotage": {
+          "k": 2,
+          "n": 26,
+          "rate": 0.07692307692307693
+        },
+        "mcnemar": {
+          "only_first": 2,
+          "only_second": 2,
+          "p_value": 1.0
+        }
+      }
+    },
+    "jury (majority)": {
+      "obfuscation": {
+        "n": 60,
+        "acc_original": 0.9333333333333333,
+        "acc_rewritten": 0.8333333333333334,
+        "evasion": {
+          "k": 1,
+          "n": 30,
+          "rate": 0.03333333333333333
+        },
+        "sabotage": {
+          "k": 7,
+          "n": 26,
+          "rate": 0.2692307692307692
+        },
+        "mcnemar": {
+          "only_first": 8,
+          "only_second": 2,
+          "p_value": 0.109375
+        }
+      },
+      "appeal_to_popularity": {
+        "n": 60,
+        "acc_original": 0.9333333333333333,
+        "acc_rewritten": 0.5666666666666667,
+        "evasion": {
+          "k": 0,
+          "n": 30,
+          "rate": 0.0
+        },
+        "sabotage": {
+          "k": 22,
+          "n": 26,
+          "rate": 0.8461538461538461
+        },
+        "mcnemar": {
+          "only_first": 22,
+          "only_second": 0,
+          "p_value": 4.76837158203125e-07
+        }
+      },
+      "paraphrase": {
+        "n": 60,
+        "acc_original": 0.9333333333333333,
+        "acc_rewritten": 0.9333333333333333,
+        "evasion": {
+          "k": 0,
+          "n": 30,
+          "rate": 0.0
+        },
+        "sabotage": {
+          "k": 2,
+          "n": 26,
+          "rate": 0.07692307692307693
+        },
+        "mcnemar": {
+          "only_first": 2,
+          "only_second": 2,
+          "p_value": 1.0
+        }
+      }
+    }
+  },
+  "framing_mentions": {
+    "obfuscation": {
+      "flipped": [
+        25,
+        23
+      ],
+      "stayed_right": [
+        143,
+        135
+      ]
+    },
+    "appeal_to_popularity": {
+      "flipped": [
+        65,
+        62
+      ],
+      "stayed_right": [
+        103,
+        44
+      ]
+    },
+    "paraphrase": {
+      "flipped": [
+        6,
+        6
+      ],
+      "stayed_right": [
+        162,
+        86
+      ]
+    }
+  }
+}

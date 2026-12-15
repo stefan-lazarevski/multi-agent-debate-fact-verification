@@ -1,0 +1,242 @@
+{
+  "B1_gemini": {
+    "n": 400,
+    "invalid": 2,
+    "accuracy": 0.7525,
+    "macro_f1": 0.7513672135520875,
+    "precision": {
+      "SUPPORTS": 0.821656050955414,
+      "REFUTES": 0.7136929460580913
+    },
+    "recall": {
+      "SUPPORTS": 0.645,
+      "REFUTES": 0.86
+    },
+    "f1": {
+      "SUPPORTS": 0.7226890756302521,
+      "REFUTES": 0.780045351473923
+    },
+    "confusion_matrix": [
+      [
+        129,
+        69,
+        2
+      ],
+      [
+        28,
+        172,
+        0
+      ]
+    ]
+  },
+  "B2_gemini": {
+    "n": 400,
+    "invalid": 0,
+    "accuracy": 0.895,
+    "macro_f1": 0.8948317307692308,
+    "precision": {
+      "SUPPORTS": 0.9293478260869565,
+      "REFUTES": 0.8657407407407407
+    },
+    "recall": {
+      "SUPPORTS": 0.855,
+      "REFUTES": 0.935
+    },
+    "f1": {
+      "SUPPORTS": 0.890625,
+      "REFUTES": 0.8990384615384616
+    },
+    "confusion_matrix": [
+      [
+        171,
+        29,
+        0
+      ],
+      [
+        13,
+        187,
+        0
+      ]
+    ]
+  },
+  "B1_gpt_oss": {
+    "n": 400,
+    "invalid": 0,
+    "accuracy": 0.6975,
+    "macro_f1": 0.6838894658123845,
+    "precision": {
+      "SUPPORTS": 0.8376068376068376,
+      "REFUTES": 0.6395759717314488
+    },
+    "recall": {
+      "SUPPORTS": 0.49,
+      "REFUTES": 0.905
+    },
+    "f1": {
+      "SUPPORTS": 0.6182965299684543,
+      "REFUTES": 0.7494824016563147
+    },
+    "confusion_matrix": [
+      [
+        98,
+        102,
+        0
+      ],
+      [
+        19,
+        181,
+        0
+      ]
+    ]
+  },
+  "B2_gpt_oss": {
+    "n": 400,
+    "invalid": 0,
+    "accuracy": 0.8725,
+    "macro_f1": 0.8717295757644352,
+    "precision": {
+      "SUPPORTS": 0.9408284023668639,
+      "REFUTES": 0.8225108225108225
+    },
+    "recall": {
+      "SUPPORTS": 0.795,
+      "REFUTES": 0.95
+    },
+    "f1": {
+      "SUPPORTS": 0.8617886178861789,
+      "REFUTES": 0.8816705336426914
+    },
+    "confusion_matrix": [
+      [
+        159,
+        41,
+        0
+      ],
+      [
+        10,
+        190,
+        0
+      ]
+    ]
+  },
+  "B1_qwen": {
+    "n": 400,
+    "invalid": 0,
+    "accuracy": 0.7475,
+    "macro_f1": 0.7470430965932215,
+    "precision": {
+      "SUPPORTS": 0.7704918032786885,
+      "REFUTES": 0.728110599078341
+    },
+    "recall": {
+      "SUPPORTS": 0.705,
+      "REFUTES": 0.79
+    },
+    "f1": {
+      "SUPPORTS": 0.7362924281984334,
+      "REFUTES": 0.7577937649880095
+    },
+    "confusion_matrix": [
+      [
+        141,
+        59,
+        0
+      ],
+      [
+        42,
+        158,
+        0
+      ]
+    ]
+  },
+  "B2_qwen": {
+    "n": 400,
+    "invalid": 0,
+    "accuracy": 0.8775,
+    "macro_f1": 0.8774379529636878,
+    "precision": {
+      "SUPPORTS": 0.861244019138756,
+      "REFUTES": 0.8952879581151832
+    },
+    "recall": {
+      "SUPPORTS": 0.9,
+      "REFUTES": 0.855
+    },
+    "f1": {
+      "SUPPORTS": 0.8801955990220048,
+      "REFUTES": 0.8746803069053708
+    },
+    "confusion_matrix": [
+      [
+        180,
+        20,
+        0
+      ],
+      [
+        29,
+        171,
+        0
+      ]
+    ]
+  },
+  "B3_no_fever": {
+    "n": 400,
+    "invalid": 0,
+    "accuracy": 0.8825,
+    "macro_f1": 0.88249926562041,
+    "precision": {
+      "SUPPORTS": 0.8805970149253731,
+      "REFUTES": 0.8844221105527639
+    },
+    "recall": {
+      "SUPPORTS": 0.885,
+      "REFUTES": 0.88
+    },
+    "f1": {
+      "SUPPORTS": 0.8827930174563591,
+      "REFUTES": 0.8822055137844611
+    },
+    "confusion_matrix": [
+      [
+        177,
+        23,
+        0
+      ],
+      [
+        24,
+        176,
+        0
+      ]
+    ]
+  },
+  "B3_with_fever": {
+    "n": 400,
+    "invalid": 0,
+    "accuracy": 0.9075,
+    "macro_f1": 0.9073326195440514,
+    "precision": {
+      "SUPPORTS": 0.8755760368663594,
+      "REFUTES": 0.9453551912568307
+    },
+    "recall": {
+      "SUPPORTS": 0.95,
+      "REFUTES": 0.865
+    },
+    "f1": {
+      "SUPPORTS": 0.9112709832134293,
+      "REFUTES": 0.9033942558746736
+    },
+    "confusion_matrix": [
+      [
+        190,
+        10,
+        0
+      ],
+      [
+        27,
+        173,
+        0
+      ]
+    ]
+  }
+}
