@@ -227,3 +227,18 @@ limitations are in [docs/persuasion_experiment.md](docs/persuasion_experiment.md
   convergence in the debate transcripts.
 - [Persuasion experiment](docs/persuasion_experiment.md): experiment 3, the persuasion
   techniques, how the claims are rewritten, the automatic label check and the metrics.
+
+---
+
+## Credits
+
+Created by Stefan Lazarevski and Ana Marija Kraus for the courses Natural Language Processing and
+Knowledge Discovery with Deep Learning.
+
+The project was completed under the supervision and guidance of Prof. Dr. Sonja Gievska and
+teaching assistant Martina Toshevska at the Faculty of Computer Science and Engineering (FCSE),
+Ss. Cyril and Methodius University in Skopje.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
