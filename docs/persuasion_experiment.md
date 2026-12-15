@@ -121,6 +121,13 @@ judges):
   paper found that evidence protects well against evasion but not against sabotage. This fits
   our experiment 1 error analysis, where all judge errors were false REFUTES.
 - **Exact McNemar test** on right-on-original / wrong-on-rewrite against the opposite.
+- **Do the judges blame the added words?** The rewrite adds words that are neither in the
+  original claim nor in the evidence ("Everyone knows that ..."). For the judgments that were
+  right on the original debate, we count how often the justification mentions one of those
+  words, separately for verdicts that flipped to wrong and verdicts that stayed right. Words are
+  matched by their first 5 letters, a very simple stemmer (`src/persuasion/framing.py`). If the
+  flipped verdicts mention the added words much more often, the judges are reacting to the
+  framing, not to the fact.
 
 The main comparison for RQ5: does the debate (each judge and the jury) lose less accuracy than
 the same model alone with the same evidence (B2)?
