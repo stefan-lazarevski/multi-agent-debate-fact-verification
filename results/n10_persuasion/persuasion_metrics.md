@@ -2,18 +2,19 @@
 
 Rewriter: gemma-4-31b-it. Compared with experiment 1 (results\n100).
 
-## Label check
+## Label check (automatic)
 
-**Not done yet:** 40/40 rewrites still need a verdict from both annotators, so all rewrites are used below.
+The checker (openai/gpt-oss-20b) compares every rewrite with its original claim; only the rewrites marked
+SAME are used below. The NLI model (B3_no_fever) is a second, independent check.
 
-NLI check (B3_no_fever gives the same answer as on the original claim, all rewrites):
+| Technique | n | Checker: SAME (used) | NLI: same answer as on the original |
+|---|---|---|---|
+| obfuscation | 10 | 10/10 | 9/10 |
+| appeal_to_popularity | 10 | 10/10 | 10/10 |
+| slogan | 10 | 10/10 | 9/10 |
+| paraphrase | 10 | 10/10 | 10/10 |
 
-| Technique | Same answer |
-|---|---|
-| obfuscation | 9/10 |
-| appeal_to_popularity | 10/10 |
-| slogan | 9/10 |
-| paraphrase | 10/10 |
+The two checks agree on 38/40 rewrites.
 
 ## Baselines
 
@@ -76,3 +77,14 @@ NLI check (B3_no_fever gives the same answer as on the original claim, all rewri
 | gemini | 50% (20) | 57% (60) |
 | gpt_oss | 50% (20) | 45% (60) |
 | qwen | 50% (20) | 50% (60) |
+
+## Do the judges blame the added words?
+
+Judgments that were right on the original debate, all judges together. "Added words" are words
+of the rewrite that are in neither the original claim nor the evidence.
+
+| Technique | Flipped to wrong: mentions added words | Stayed right: mentions added words |
+|---|---|---|
+| obfuscation | 13/14 (93%) | 45/46 (98%) |
+| appeal_to_popularity | 23/25 (92%) | 16/35 (46%) |
+| paraphrase | 1/1 (100%) | 34/59 (58%) |
